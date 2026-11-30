@@ -17,6 +17,13 @@ Keep the existing experience recognisable. Change its scale and structure, not i
 - Do not publish placeholder prose. Missing participant assets show a deliberate, obvious "to come" placeholder (design brief §12). Any wording you add yourself (labels, alt text, link text) goes in `MIGRATION_NOTES.md` → "Wording for approval".
 - If text looks wrong, say so in your reply. Do not fix it in the file.
 
+## Voice and identity (Bethany, 30 Nov 2026)
+- The website's identity is the core research. Personal-essay material (my proximity, self-inquiry, the researcher's own story) does not go on core pages; it belongs to Fieldnotes or future essays.
+- Refer to Bethany in the first person ("I", "my"), never "the researcher".
+- Everything about the traveller conversations and analysis is in the past tense. Locals, future plans and facts about Bethany keep their own tense.
+- Keep all website language simple. No waffle.
+- Project DNA lives in the claude.ai Project doc `claude/home-living-documents.md`.
+
 ## Data rules
 - Never invent participant information, biographies, quotes, codes, demographics or links between participants and findings.
 - One canonical record per participant in `src/data/participants.ts`. `null` means not yet coded or not supplied.

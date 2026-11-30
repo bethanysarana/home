@@ -3,10 +3,12 @@
 import { href } from '../../data/navigation';
 interface Props { label: string; headline: string; summary: string }
 const { label, headline, summary } = Astro.props;
+import RegisterNote from '../../components/interactions/RegisterNote.astro';
 ---
 <header class="story-header container container--wide grid-12">
   <p class="eyebrow crumbs"><a href={href('stories/')}>The Stories</a> <span aria-hidden="true">/</span> {label}</p>
   <h1 class="headline">{headline}</h1>
+      <RegisterNote kind="knowledge" />
   <div class="standfirst">
     <p class="lead">{summary}</p>
   </div>

@@ -3,16 +3,18 @@
 // Bethany's introduction and the number of conversations, followed by the
 // WordPress "Gallery purpose" and "Interpretation guide" text, now side by side.
 import { TOTAL_PARTICIPANTS } from '../../data/participants';
+import RegisterNote from '../../components/interactions/RegisterNote.astro';
 ---
 <section class="archive-hero surface-purple" aria-labelledby="gallery-title">
   <div class="container container--wide grid-12">
     <div class="title">
       <p class="eyebrow">Project Gallery</p>
       <h1 id="gallery-title">The <em>Travellers</em> gallery: everyone's word, colour, and shape</h1>
+      <RegisterNote kind="art" />
     </div>
     <div class="side">
       <p class="stat"><span class="big">{TOTAL_PARTICIPANTS}</span> conversations</p>
-      <p class="lead">At the end of each interview, once we were fully immersed in the conversation, I captured participants’ intuitive sense of home as a word, colour, and shape. To me, these are visual fingerprints of belonging.</p>
+      <p class="lead">At the end of each interview, once we were fully immersed in the conversation, I captured participants’ intuitive sense of home as a word, colour, and shape. To me, these are visual fingerprints of belonging. Each fingerprint is my artistic interpretation.</p>
     </div>
   </div>
 </section>
@@ -22,7 +24,7 @@ import { TOTAL_PARTICIPANTS } from '../../data/participants';
     <h2 class="col-heading">Gallery purpose</h2>
     <p>The following gallery serves as a living record of every individual who took part in an interview with me. By turning each person’s story into a unique visual card, I can:</p>
     <ol>
-      <li>Organise individual experiences into larger, shared themes.</li>
+      <li>Organise individual experiences into larger, shared themes using the coded answers on each card.</li>
       <li>Keep the project open and connected, allowing participants to see their own experiences reflected in the emerging collective story. As the project grows, those who shared their stories remain at the heart of the work.</li>
     </ol>
   </div>

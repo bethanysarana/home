@@ -1,8 +1,8 @@
 ---
 order: 1
 label: "Home isn't a place"
-headline: "Nine in ten reach for a feeling, not a building."
-summary: "Nearly everyone I've asked reduces home to a feeling, a person, or something shared - safe, loved, warmth, peace - rather than a location. Only one person names an actual place, and that's not incidental: his is the one story built around loss, where home is somewhere that no longer exists to go back to."
+headline: "Nine in ten reached for a feeling, not a building."
+summary: "Nearly everyone I asked reduced home to a feeling, a person, or something shared - safe, loved, warmth, peace - rather than a location. Only two people named an actual place. For one of them, that wasn't incidental: his was the one story built around loss, where home is somewhere that no longer exists to go back to."
 researchHeading: "Home is constructed as a feeling, relationship, or activity, rarely as a place"
 reportSection: "3.1"
 evidence: "Word-category coding: 26 of 26 conversations."

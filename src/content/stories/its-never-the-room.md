@@ -1,8 +1,8 @@
 ---
 order: 2
 label: "It's never the room"
-headline: "Comfort has almost nothing to do with it."
-summary: "When somewhere doesn't feel like home, it's almost never the building's fault. A flat that ticked every box on paper still didn't work. A beautiful, empty hostel didn't either. For a few women specifically, feeling genuinely safe, not just comfortable, has been the deciding factor - and one participant's genuinely hard physical day (illness, heat, a dying phone) didn't dent her sense of belonging at all, because the people around her didn't let her down."
+headline: "Comfort had almost nothing to do with it."
+summary: "When somewhere didn't feel like home, it was almost never the building's fault. A flat that ticked every box on paper still didn't work. A beautiful, empty hostel didn't either. For a few women specifically, feeling genuinely safe, not just comfortable, was the deciding factor - and one participant's genuinely hard physical day (illness, heat, a dying phone) didn't dent her sense of belonging at all, because the people around her didn't let her down."
 researchHeading: "What breaks the feeling of home is relational or safety-related, rarely material"
 reportSection: "3.2"
 evidence: "Negative-case coding: 17 of 26 conversations."

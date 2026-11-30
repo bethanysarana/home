@@ -8,7 +8,7 @@ const links = liveNavigation().filter((i) => i.path !== '');
   <div class="container container--wide grid-12">
     <div class="text">
       <h2 id="where-heading">Where will this go?</h2>
-      <p class="lead">Envisaged outputs include: data driven art and creative storytelling</p>
+      <p class="lead">Envisaged outputs include: personal essays, data art, the Project Gallery, and a second phase of conversations with the island's settled residents.</p>
       <ul class="links">
         {links.map((l) => <li><a class="arrow-link" href={href(l.path)}>{l.label} <span aria-hidden="true">→</span></a></li>)}
       </ul>

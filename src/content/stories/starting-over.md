@@ -1,8 +1,8 @@
 ---
 order: 8
 label: "Starting over"
-headline: "New places don't just permit reinvention. They reward it."
-summary: "A few people chose unfamiliar places specifically because nobody there had an old idea of who they were. One took it further: in a brand-new group, people who are themselves unsure are drawn to whoever seems confident and different - so starting over doesn't just allow reinvention, it can actively select for it."
+headline: "For a few, new places didn't just permit reinvention. They rewarded it."
+summary: "A few people chose unfamiliar places specifically because nobody there had an old idea of who they were. One took it further: in a brand-new group, people who were themselves unsure were drawn to whoever seemed confident and different - so starting over didn't just allow reinvention, it could actively select for it."
 researchHeading: "New environments do not merely permit reinvention, for some they reward it"
 reportSection: "3.8"
 evidence: "Coded across 3 of 26 conversations."

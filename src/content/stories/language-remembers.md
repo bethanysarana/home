@@ -2,7 +2,7 @@
 order: 7
 label: "Language remembers"
 headline: "Some languages don't separate house from home at all."
-summary: "For a few multilingual participants, home isn't just described differently in each language - it's built differently. Polish and French don't distinguish \"house\" from \"home.\" Spanish does, like English. A few people have needed a different language entirely to find the right word."
+summary: "For a few multilingual participants, home wasn't just described differently in each language - it was built differently. Polish and French don't distinguish \"house\" from \"home.\" Spanish does, like English. A few people needed a different language entirely to find the right word."
 researchHeading: "For some participants, home is partly constructed by language itself"
 reportSection: "3.7"
 evidence: "Coded across 3 of 26 conversations read in depth."

@@ -1,12 +1,13 @@
 ---
 import { liveNavigation, href } from '../../data/navigation';
+import { SITE } from '../../data/site';
 const items = liveNavigation();
 ---
 <footer class="site-footer surface-purple">
   <div class="container container--wide footer-row">
     <div>
       <p class="logo"><span>Let’s Talk About</span><span class="logo-home">“Home”</span></p>
-      <p class="tagline">Understanding place, belonging, and identity</p>
+      <p class="tagline">{SITE.description}</p>
     </div>
     <nav aria-label="Footer">
       <ul>{items.map((item) => <li><a href={href(item.path)}>{item.label}</a></li>)}</ul>

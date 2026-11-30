@@ -1,8 +1,8 @@
 ---
 order: 6
 label: "Hard talks, often"
-headline: "Home and hardship turn out to be close neighbours."
-summary: "This started as a project about travel. Close to a third of the people I've spoken to in depth have opened up about real difficulty - family history, loss, things people don't always get asked about directly. I didn't expect that. I think it says something true."
+headline: "For nine of 26, home and hardship sat close together."
+summary: "This started as a project about travel. Nine of the 26 people I spoke to opened up about real difficulty - family history, loss, things people don't always get asked about directly. I didn't expect that. I think it says something true."
 researchHeading: "Difficult histories surface routinely, not exceptionally"
 reportSection: "3.6"
 evidence: "9 of 26 conversations read in depth carry a disclosed history of significant difficulty."

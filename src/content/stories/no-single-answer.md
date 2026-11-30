@@ -1,8 +1,8 @@
 ---
 order: 3
 label: "No single answer"
-headline: "\"Both\" means something different for nearly everyone."
-summary: "Asked directly whether they find home or create it, most land on some version of both - but that word covers real variety. For some it's inseparable. For others it splits cleanly by place and time. For one person, it's not even the right question anymore."
+headline: "\"Both\" meant something different for nearly everyone."
+summary: "Asked directly whether they find home or create it, most landed on some version of both - but that word covered real variety. For some it was inseparable. For others it split cleanly by place and time. For one person, it wasn't even the right question anymore."
 researchHeading: "‘Both’ conceals substantial variation in how home is found or created"
 reportSection: "3.3"
 evidence: "Find/create coding: 19 of 26 conversations."

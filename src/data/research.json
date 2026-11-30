@@ -11,7 +11,7 @@
   "Collect stories, perspectives, and reflections that contribute to a narrative exploration of how people create meaning around home and place."
  ],
  "groups": {
-  "phase1": "Phase 1: In progress",
+  "phase1": "Phase 1: Complete",
   "travellers": [
    "Portable versions of home.",
    "Temporary routines.",
@@ -34,10 +34,10 @@
  "demographicsHeading": "Demographics from all 25 travellers interviewed so far",
  "conversation": {
   "intro": [
-   "Conversations happen casually over coffee or in shared spaces.",
-   "They move through memories, places, routines, and the different ways people experience home, carry belonging, and experience place across movement and change."
+   "Conversations happened casually over coffee or in shared spaces.",
+   "They moved through memories, places, routines, and the different ways people experience home, carry belonging, and experience place across movement and change."
   ],
-  "questionsLead": "Some questions I keep coming back to:",
+  "questionsLead": "Some questions I kept coming back to:",
   "questions": [
    {
     "label": "Exploration",
@@ -63,8 +63,8 @@
  },
  "process": {
   "intro": [
-   "There is a method to storytelling magic! To find the deeper patterns in these travel and lifestyle experiences, conversation data goes through a rigorous (but highly visual) thematic analysis.",
-   "I record each conversation, listen back for patterns, group similar ideas together, and slowly build shared themes across everyone I've spoken to.",
+   "There is a method to storytelling magic! To find the deeper patterns in these travel and lifestyle experiences, conversation data went through a rigorous (but highly visual) thematic analysis.",
+   "I recorded each conversation, listened back for patterns, grouped similar ideas together, and slowly built shared themes across everyone I spoke to.",
    "This doodle diagram illustrates my path from raw audio and rough notes to the final narratives and galleries emerging."
   ],
   "steps": [
@@ -99,7 +99,7 @@
    {
     "n": 5,
     "title": "Step 5: Code Review & Refinement",
-    "text": "Cleaning up categories as more transcripts are analysed.",
+    "text": "Cleaning up categories as more transcripts were analysed.",
     "top": 48.0,
     "left": 4.5
    },
@@ -122,7 +122,7 @@
  "analysis": {
   "paragraphs": [
    "Data analysis followed the principles of reflexive thematic analysis (Braun & Clarke, 2006, 2019), applied flexibly rather than as a fixed procedure. Familiarisation was achieved through repeated close reading of each transcript. Codes were generated inductively at the level of the individual conversation, then compared and clustered across participants into candidate themes, which were revised, merged, or dropped as later readings complicated them. This process is documented in full, with dates, in the project's own change log, kept specifically so the analysis could be audited rather than only trusted.",
-   "Two features of the analytic process depart from conventional practice and are stated plainly rather than smoothed over. First, an AI collaborator was used throughout coding and theme development in place of a second human coder. Every interpretative judgement was left visible and attributable: where a code reflects the researcher's holistic reading rather than a participant's direct statement, it is marked as such in the underlying data. Second, the researcher is an embedded member of the community from which participants were drawn, not an external observer. Every conversation concluded with a structured debrief in which the researcher shared emerging patterns from the project, offered as reciprocity for participants' openness. Section 4 discusses what both of these mean for how the findings should be read.",
+   "Two features of the analytic process depart from conventional practice and are stated plainly rather than smoothed over. First, an AI collaborator was used throughout coding and theme development in place of a second human coder. Every interpretative judgement was left visible and attributable: where a code reflects my holistic reading rather than a participant's direct statement, it is marked as such in the underlying data. Second, I was an embedded member of the community from which participants were drawn, not an external observer. Every conversation concluded with a structured debrief in which I shared emerging patterns from the project, offered as reciprocity for participants' openness. Section 4 discusses what both of these mean for how the findings should be read.",
    "Table 1 sets out how the project's analytic decisions map onto Braun and Clarke's five core theoretical assumptions for thematic analysis.",
    "Coding was tracked across several structured fields for every participant: a general narrative pattern, emotional tone, contradictions within the account, an interpretive reaction to the interview itself, notable quotes, and, once their value became clear across multiple participants, explicit codes for stated position on finding versus creating home, place versus feeling, the specific negative case that broke a sense of belonging, the concrete marker of settling in described, and childhood home structure."
   ],
@@ -135,7 +135,7 @@
    "rows": [
     [
      "Defining a theme",
-     "Themes are defined by size, hierarchy, and description; the researcher decides.",
+     "Themes were defined by size, hierarchy, and description; I decided.",
      "A theme was treated as a pattern capturing something significant about how participants construct home, not merely a category for organising quotes."
     ],
     [
@@ -151,33 +151,33 @@
     [
      "Essentialist or constructionist",
      "Whether language is treated as a direct window onto experience, or as shaped by social position and interaction.",
-     "A broadly essentialist stance was taken for coding purposes, while the researcher's own influence on the interaction is treated as a constructionist consideration throughout Section 5."
+     "A broadly essentialist stance was taken for coding purposes, while my own influence on the interaction was treated as a constructionist consideration throughout Section 5."
     ]
    ]
   }
  },
  "position": [
-  "This project does not separate the person asking what home means from the person who has spent recent years dismantling her own fixed structures and building new ones, and that choice changes what kind of study this is. It is not a survey of attitudes toward home conducted by a detached observer. It is an inquiry into what becomes visible about home when the person doing the asking is herself experimenting with its dissolution and reconstruction. Taking that seriously requires more than disclosing it: what participants told an embedded, travelling interviewer that they might have withheld from an outside academic, which accounts ran against the researcher's own expectations, and whether any specific conversation revised her thinking in a way that could be shown rather than only claimed, are all questions a second, deliberate pass through the transcripts would need to answer. That pass has not yet been done.",
+  "This project does not separate me, the person asking what home means, from the person who has spent recent years dismantling my own fixed structures and building new ones, and that choice changes what kind of study this is. It is not a survey of attitudes toward home conducted by a detached observer. It is an inquiry into what becomes visible about home when I, the person doing the asking, am experimenting with its dissolution and reconstruction. Taking that seriously requires more than disclosing it: what participants told an embedded, travelling interviewer that they might have withheld from an outside academic, which accounts ran against my own expectations, and whether any specific conversation revised my thinking in a way that could be shown rather than only claimed, are all questions a second, deliberate pass through the transcripts would need to answer. That pass has not yet been done.",
   "The setting carries a parallel weight, and this is where the project's own interpretive stance from Section 4.1 has a direct, practical consequence rather than remaining an abstract caveat. Every finding above was produced inside one specific environment: a mobile, international, volunteer-run community on Siquijor. A geographically settled population might anchor home more heavily in genealogy, property, and continuous residence. This project cannot currently test that comparison, since every participant belongs to the same broad category: people who chose a mobile life.",
   "The concrete response to this is a planned second cohort: interviews with local, non-transient residents of Siquijor, using the same conversational method and the same coding scheme, specifically to test whether the relational, portable account of home reported here is a property of home itself or an artifact of who was asked. If local residents describe home in similarly relational terms, the finding strengthens considerably, since it would no longer depend on the sample already having disrupted a conventional relationship with place. If they describe it in more fixed, geographically and genealogically anchored terms, that difference becomes a finding in its own right, and a direct empirical answer to the question this section opened with, rather than a limitation the project simply lives with. This comparison has not yet been carried out. It is stated here as the planned next expansion of the project, not a hypothetical one.",
   "Cohen, Duncan and Thulemark's (2015) concept of lifestyle mobility, the intention to move on rather than move back, describes the current sample precisely, and distinguishes participants from tourists, who intend to return, and from migrants, who intend to resettle. A population defined partly by already having chosen not to be fixed to one place is, close to by definition, more likely to describe home in portable, relational terms than a general population would. Read through the stance in Section 4.1, this is not a flaw to apologise for. It is the specific thing the project is designed to make visible, and the planned local-resident comparison is how that specificity gets tested rather than only asserted."
  ],
  "limitations": {
   "noteOnMe": [
-   "I'm not a neutral outsider asking these questions. I live in this community too. Every conversation ends with a debrief, where I share a little of what I'm noticing across the project so far. This is partly because people are genuinely curious what happens with what they've told me, and partly because it felt wrong to take without giving something back. That means the person I'm talking to isn't just a source of data. By the end of each conversation, they know a bit about the emerging picture too, and that is deliberate.",
-   "My own move from structured clinical research into this project is itself part of the story I'm telling. So read every \"pattern\" on this page as filtered through someone who's inside the thing she's describing, and who talks to her participants about it too. I'm not observing from a clean, silent distance."
+   "I wasn't a neutral outsider asking these questions. I lived in this community too. Every conversation ended with a debrief, where I shared a little of what I was noticing across the project. This was partly because people were genuinely curious what happens with what they've told me, and partly because it felt wrong to take without giving something back. That meant the person I was talking to wasn't just a source of data. By the end of each conversation, they knew a bit about the emerging picture too, and that was deliberate.",
+   "My own move from structured clinical research into this project is itself part of the story I'm telling. So read every \"pattern\" on this page as filtered through someone who was inside the thing she's describing, and who talked to her participants about it too. I wasn't observing from a clean, silent distance."
   ],
   "report": {
-   "proximity": "This project's central strength is also its central limitation: proximity. The researcher's embeddedness within the community studied enabled a depth and openness of disclosure - evident throughout Section 3 - that would be difficult to achieve as an external interviewer, and sits within a legitimate methodological tradition of autoethnographic and insider research rather than being simply a deviation from a neutral standard. The same proximity means the researcher is not a neutral instrument: every conversation concludes with a structured debrief in which emerging patterns are shared with the participant, a deliberate and consistent practice rather than an occasional lapse, but one that nonetheless means participants' own reflections and any patterns circulating informally within the community cannot be treated as fully independent of the research process itself.",
+   "proximity": "This project's central strength is also its central limitation: proximity. My embeddedness within the community studied enabled a depth and openness of disclosure - evident throughout Section 3 - that would be difficult to achieve as an external interviewer, and sits within a legitimate methodological tradition of autoethnographic and insider research rather than being simply a deviation from a neutral standard. The same proximity means I was not a neutral instrument: every conversation concluded with a structured debrief in which emerging patterns were shared with the participant, a deliberate and consistent practice rather than an occasional lapse, but one that nonetheless means participants' own reflections and any patterns circulating informally within the community cannot be treated as fully independent of the research process itself.",
    "sample": "The sample is self-selected and drawn from a single, mobile volunteer community, which limits generalisability in a specific and structural way rather than only a general one: participants who have already chosen a mobile lifestyle are, plausibly, more likely to describe home in portable and relational terms than a general population would be, making the central finding partly a description of who was asked as well as what was found. The three groups the project set out to compare - travellers, locals, and people in between - are not yet evenly represented; all 26 participants coded to date are travellers, and the locals and people-in-between categories remain aspirational rather than populated.",
    "coverage": "Coverage varies meaningfully across the coded dimensions reported in this document, from 25 of 26 (word category) down to 3 of 21 or single, well-corroborated cases for some of the more specific themes; each finding in Section 3 states its own coverage for this reason, and lower-coverage findings should be read as directional rather than established. The sample also skews young (44% aged 20-24) and skews female (roughly two in three participants), which should be considered when interpreting any finding, including the gendered-safety pattern in Section 3.2, which is itself drawn from a small number of cases (four) despite its internal consistency.",
    "quotes": "Finally, quote selection throughout this project's outputs - including this report - has not been a neutral process. Quotes have been selected collaboratively with an eye toward clarity and resonance as well as representativeness, meaning vivid, well-phrased testimony is somewhat more likely to appear here than flatter or more typical testimony conveying the same underlying pattern. Readers should treat the quotes in Section 3 as illustrative of coded patterns established independently, not as the sole evidence for them.",
-   "gallery": "One further artifact deserves the same scrutiny. The word-colour-shape gallery accompanying this project's public output can look like a data display when it is actually a second-order interpretation: a participant's words, filtered through the researcher's visual and aesthetic judgement, rendered as an image. That is not a flaw to hide, and is arguably what makes the gallery worth encountering as a creative object in its own right, but it should not be mistaken for evidence in the way a coded transcript excerpt can be."
+   "gallery": "One further artifact deserves the same scrutiny. The word-colour-shape gallery accompanying this project's public output can look like a data display when it is actually a second-order interpretation: a participant's words, filtered through my visual and aesthetic judgement, rendered as an image. That is not a flaw to hide, and is arguably what makes the gallery worth encountering as a creative object in its own right, but it should not be mistaken for evidence in the way a coded transcript excerpt can be."
   },
   "organising": [
-   "The honest shape of what I'm finding isn't neat categories. It's closer to one dominant pattern with real texture underneath it. The overwhelming majority of people so far (more than 9 in 10) land somewhere in the relational and emotional register when you ask them what home really is.",
-   "Underneath that, there's genuine variety in how people carry or rebuild that feeling while they're on the move. It could be a particular tea, a comfort show, fairy lights strung up in a new room, or sometimes nothing physical at all, just the right people nearby. And then there's a small, powerful handful of stories where home isn't something to find or build anymore, because the place it would refer to doesn't exist to go back to.",
-   "So rather than sorting people into boxes, I'm holding onto one dominant pattern, the many different ways people enact it, and the exceptions that show what happens when it isn't available at all. That feels truer to what's actually in front of me than any tidy structure would."
+   "The honest shape of what I found wasn't neat categories. It was closer to one dominant pattern with real texture underneath it. The overwhelming majority of people (more than 9 in 10) landed somewhere in the relational and emotional register when I asked them what home really is.",
+   "Underneath that, there was genuine variety in how people carried or rebuilt that feeling while they were on the move. It could be a particular tea, a comfort show, fairy lights strung up in a new room, or sometimes nothing physical at all, just the right people nearby. And then there was a small, powerful handful of stories where home wasn't something to find or build anymore, because the place it would refer to doesn't exist to go back to.",
+   "So rather than sorting people into boxes, I held onto one dominant pattern, the many different ways people enacted it, and the exceptions that showed what happens when it isn't available at all. That felt truer to what was actually in front of me than any tidy structure would."
   ]
  }
 }

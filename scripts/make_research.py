@@ -52,7 +52,7 @@ data = {
   'background': paras('Project background'),
   'objectives': [l[2:].strip() for l in section('Objectives') if l.startswith('- ')],
   'groups': {
-    'phase1': 'Phase 1: In progress',
+    'phase1': 'Phase 1: Complete',   # Bethany, 30 Nov 2026 (WordPress: 'Phase 1: In progress')
     'travellers': after('Travellers', 3),
     'phase2': 'Phase 2: Upcoming comparative enquiry',
     'locals': after('Locals', 4),
@@ -62,7 +62,7 @@ data = {
   'demographicsHeading': next(l for l in wp if l.startswith('Demographics from all')),
   'conversation': {
     'intro': between('How a conversation works', 'Some questions I keep coming back to:'),
-    'questionsLead': 'Some questions I keep coming back to:',
+    'questionsLead': 'Some questions I kept coming back to:',   # past tense, Bethany 30 Nov 2026
     'questions': [{'label': a, 'text': b} for a, b in zip(*[iter(between('Some questions I keep coming back to:', 'How I make sense of it all'))] * 2)],
     'participation': paras('Participation'),
     'interviews': paras('Interviews'),
@@ -99,6 +99,50 @@ for old, new in TENSE:
     assert old in joined, old
     joined = joined.replace(old, new)
 data['conversation']['interviews'] = joined.split('\n')
+
+# Past tense and first person throughout (Bethany, 30 Nov 2026). Exact substitutions only.
+EDITS = [
+ ('Conversations happen casually over coffee', 'Conversations happened casually over coffee'),
+ ('They move through memories, places,', 'They moved through memories, places,'),
+ ('conversation data goes through a rigorous', 'conversation data went through a rigorous'),
+ ("I record each conversation, listen back for patterns, group similar ideas together, and slowly build shared themes across everyone I've spoken to.",
+  'I recorded each conversation, listened back for patterns, grouped similar ideas together, and slowly built shared themes across everyone I spoke to.'),
+ ('as more transcripts are analysed.', 'as more transcripts were analysed.'),
+ ("I'm not a neutral outsider asking these questions. I live in this community too. Every conversation ends with a debrief, where I share a little of what I'm noticing across the project so far. This is partly because people are genuinely curious",
+  "I wasn't a neutral outsider asking these questions. I lived in this community too. Every conversation ended with a debrief, where I shared a little of what I was noticing across the project. This was partly because people were genuinely curious"),
+ ("That means the person I'm talking to isn't just a source of data. By the end of each conversation, they know a bit about the emerging picture too, and that is deliberate.",
+  "That meant the person I was talking to wasn't just a source of data. By the end of each conversation, they knew a bit about the emerging picture too, and that was deliberate."),
+ ("someone who's inside the thing she's describing, and who talks to her participants about it too. I'm not observing from a clean, silent distance.",
+  "someone who was inside the thing she's describing, and who talked to her participants about it too. I wasn't observing from a clean, silent distance."),
+ ("The honest shape of what I'm finding isn't neat categories. It's closer to one dominant pattern with real texture underneath it. The overwhelming majority of people so far (more than 9 in 10) land somewhere in the relational and emotional register when you ask them what home really is.",
+  "The honest shape of what I found wasn't neat categories. It was closer to one dominant pattern with real texture underneath it. The overwhelming majority of people (more than 9 in 10) landed somewhere in the relational and emotional register when I asked them what home really is."),
+ ("Underneath that, there's genuine variety in how people carry or rebuild that feeling while they're on the move.",
+  "Underneath that, there was genuine variety in how people carried or rebuilt that feeling while they were on the move."),
+ ("And then there's a small, powerful handful of stories where home isn't something to find or build anymore,",
+  "And then there was a small, powerful handful of stories where home wasn't something to find or build anymore,"),
+ ("So rather than sorting people into boxes, I'm holding onto one dominant pattern, the many different ways people enact it, and the exceptions that show what happens when it isn't available at all. That feels truer to what's actually in front of me than any tidy structure would.",
+  "So rather than sorting people into boxes, I held onto one dominant pattern, the many different ways people enacted it, and the exceptions that showed what happens when it isn't available at all. That felt truer to what was actually in front of me than any tidy structure would."),
+ ("where a code reflects the researcher's holistic reading", "where a code reflects my holistic reading"),
+ ('Second, the researcher is an embedded member of the community', 'Second, I was an embedded member of the community'),
+ ('in which the researcher shared emerging patterns', 'in which I shared emerging patterns'),
+ ('Themes are defined by size, hierarchy, and description; the researcher decides.', 'Themes were defined by size, hierarchy, and description; I decided.'),
+ ("while the researcher's own influence on the interaction is treated as", 'while my own influence on the interaction was treated as'),
+ ('This project does not separate the person asking what home means from the person who has spent recent years dismantling her own fixed structures',
+  'This project does not separate me, the person asking what home means, from the person who has spent recent years dismantling my own fixed structures'),
+ ('when the person doing the asking is herself experimenting with its dissolution', 'when I, the person doing the asking, am experimenting with its dissolution'),
+ ("which accounts ran against the researcher's own expectations, and whether any specific conversation revised her thinking",
+  'which accounts ran against my own expectations, and whether any specific conversation revised my thinking'),
+ ("The researcher's embeddedness within the community studied enabled", 'My embeddedness within the community studied enabled'),
+ ('The same proximity means the researcher is not a neutral instrument: every conversation concludes with a structured debrief in which emerging patterns are shared',
+  'The same proximity means I was not a neutral instrument: every conversation concluded with a structured debrief in which emerging patterns were shared'),
+ ("filtered through the researcher's visual and aesthetic judgement", 'filtered through my visual and aesthetic judgement'),
+]
+raw = json.dumps(data, ensure_ascii=False)
+for old, new in EDITS:
+    old_j, new_j = json.dumps(old, ensure_ascii=False)[1:-1], json.dumps(new, ensure_ascii=False)[1:-1]
+    assert old_j in raw, old
+    raw = raw.replace(old_j, new_j)
+data = json.loads(raw)
 
 for check in ['travellers', 'locals', 'between']: assert data['groups'][check], check
 assert len(data['process']['intro']) == 3 and len(step_out) == 7 and all('top' in s for s in step_out)

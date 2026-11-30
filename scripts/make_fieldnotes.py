@@ -19,6 +19,8 @@ j = wp.index('Emerging feedback')
 feedback = [l for l in wp[j + 1:j + 4] if l.startswith('“')]
 feedback = [q for q in feedback if 'lalalal' not in q]   # WordPress placeholder: never publish
 assert [c['title'] for c in cards] == ['Pause & Reflect', 'Connection', 'Research Shift', 'Redefining Home']
+# Card 3 replaced on Bethany's instruction (30 Nov 2026); WordPress: "Research Shift" / "Moving from science to creative human storytelling."
+cards[2] = {'title': 'Integrating three practices', 'text': 'Science, story and art in conversation.'}
 assert len(feedback) == 2
 json.dump({'lovingHeading': wp[i], 'cards': cards, 'feedbackHeading': wp[j], 'feedback': feedback},
           open(f'{outdir}/fieldnotes-wp.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

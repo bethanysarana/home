@@ -234,3 +234,17 @@ Editorial story pages (design brief §8) and an overview of story blocks matchin
 ## Ethics text (26 Nov 2026)
 - The Research → Ethics and references now has three parts (Consent and recording; Anonymity and publication decisions; Handling sensitive disclosures), text in `src/data/ethics.ts`, approved by Bethany. "Methodological notes" removed on her instruction. Full references still to come.
 - **Open question:** Bethany said names "will be fake"; confirm whether the names now on the site are already pseudonyms before the Netlify site is made public.
+
+## DNA alignment (30 Nov 2026)
+Applied Bethany's decisions on Claude's DNA review, item by item:
+- Site description, homepage eyebrow and footer = DNA core statement. Hero paragraph: "Twenty-six conversations with travellers at Wonderland, Siquijor, explored through the intertwined practices of qualitative research, storytelling and art, with me both asking the questions and living them."
+- Register notes under page titles (`RegisterNote.astro`): Stories, story pages, What Emerges, The Research = "Knowledge: bounded claims about 26 travellers at Wonderland."; Project Gallery = "Art: my interpretation."; Fieldnotes = "Personal reflection."
+- "What this project is": card 02 has no title ("The Shift" removed); Bethany's text plus "My inner scientist… inner storyteller… inner artist…". Card 03 Method replaced. No fourth card (personal-essay territory; see CLAUDE.md).
+- Stories introduction, taglines and summaries in the past tense; "Only two people named an actual place"; "Hard talks, often" and "Starting over" taglines bounded. Summaries are now edited in the story Markdown files: re-running `scripts/make_stories.py` would undo this.
+- "Where will this go?": personal essays, data art, the Project Gallery, and a second phase with the island's settled residents.
+- Gallery: "Each fingerprint is my artistic interpretation." added; purpose bullet adds "using the coded answers on each card". Card tag "researcher's read" → "my read".
+- Research: Phase 1 Complete; WordPress and Report 4 text in past tense and first person (list in `EDITS`, scripts/make_research.py); section 06 renamed "My position and reciprocity"; section 07 opens with Bethany's sentence on claims; new section 08 "Transparency and review" (audit trail, negative cases, independent review, public record) and ethics part "Withdrawal, data storage and future use".
+- **For Bethany's review (live, drafted by Claude from known facts):** all of Research section 08 and the "Withdrawal, data storage and future use" ethics text. Gap: whether participants can withdraw their contribution after the conversation.
+- Fieldnotes card "Research Shift" → "Integrating three practices" / "Science, story and art in conversation."
+- About restructured (pending Bethany's rewrite): question, "Scientist, storyteller, artist" in first person, credentials as tags only (CV paragraph and WordPress credentials paragraph removed), origin, three strands (strand 3 retitled per DNA 1.7), simplified registers paragraph. Report 4 impact paragraph removed (third person, "transition from formal scientific research" framing).
+- **Pending Bethany's later review:** Identity Cartographer review of the hero wording and positioning.

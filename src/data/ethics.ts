@@ -13,4 +13,10 @@ export const ETHICS: { title: string; paragraphs: string[] }[] = [
     'Some conversations moved into difficult histories. When they did, I held space and listened actively. I checked in with the person and asked whether they wanted to stop talking or stop the recording.',
     'Every conversation ended with a debrief, where I shared the patterns that were emerging.',
   ] },
+  // Drafted by Claude from what is known; live but awaiting Bethany's review (30 Nov 2026).
+  { title: 'Withdrawal, data storage and future use', paragraphs: [
+    'Participants could stop the recording at any point during their conversation.',
+    'Audio recordings, transcripts and the full research reports are kept off this website and are not published.',
+    "The conversations may inform personal essays, data art and the Project Gallery. Participants' words are always quoted exactly, everyone appears under a pseudonym, and disclosed difficulty is never used to make anything more compelling.",
+  ] },
 ];

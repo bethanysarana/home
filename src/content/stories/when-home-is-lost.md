@@ -1,8 +1,8 @@
 ---
 order: 4
 label: "When home is lost"
-headline: "For one person, the question doesn't even apply anymore."
-summary: "Most people can answer whether they find or create home. One can't, because the place it would refer to doesn't exist to go back to. His response wasn't either option - it was choosing not to call anywhere home at all, so he can't lose it again."
+headline: "For one person, the question didn't even apply anymore."
+summary: "Most people could answer whether they find or create home. One couldn't, because the place it would refer to doesn't exist to go back to. His response wasn't either option - it was choosing not to call anywhere home at all, so he couldn't lose it again."
 researchHeading: "Loss can remove the premise of the question itself"
 reportSection: "3.4"
 evidence: "A single, clean, and independently corroborated case, included for its conceptual weight rather than its prevalence."

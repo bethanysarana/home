@@ -84,7 +84,7 @@ const pending = !p.artwork;
             <dt>{r.term}</dt>
             <dd class={r.value ? '' : 'uncoded'}>
               {r.value ?? NOT_CODED}
-              {r.interpretation && <span class="read-tag">researcher's read</span>}
+              {r.interpretation && <span class="read-tag">my read</span>}
             </dd>
           </div>
         ))}
@@ -263,7 +263,7 @@ const pending = !p.artwork;
   /* Dashed border where a tag is the researcher's interpretive read */
   .card.provenance-inferred .face { border: 1.5px dashed var(--purple); }
   .card.provenance-inferred::after {
-    content: "researcher's read";
+    content: "my read";
     position: absolute;
     top: 10px;
     right: 10px;

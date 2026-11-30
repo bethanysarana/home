@@ -8,11 +8,13 @@ import FeedbackQuotes from '../../components/fieldnotes/FeedbackQuotes.astro';
 import { href } from '../../data/navigation';
 const notes = (await getCollection('fieldnotes', (n) => !n.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+import RegisterNote from '../../components/interactions/RegisterNote.astro';
 ---
 <BaseLayout title="Fieldnotes" description="Reflections, feedback and notes from the Let's Talk About “Home” project.">
   <div class="journal">
     <header class="container container--wide intro">
       <h1>Fieldnotes</h1>
+      <RegisterNote kind="reflection" />
     </header>
 
     {notes.length > 0 && (

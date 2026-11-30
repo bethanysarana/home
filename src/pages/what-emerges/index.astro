@@ -38,11 +38,13 @@ const entries = await Promise.all(ideas.map(async (idea) => {
   return { idea, Content, empty: !idea.body?.trim(), linked, people, related };
 }));
 const pad = (n: number) => String(n).padStart(2, '0');
+import RegisterNote from '../../components/interactions/RegisterNote.astro';
 ---
 <BaseLayout title="What Emerges" description="The ideas connecting the stories from 26 conversations about home.">
   <header class="intro container container--wide grid-12">
     <div class="head">
       <h1>What Emerges</h1>
+      <RegisterNote kind="knowledge" />
     </div>
     <div class="text">
       {frame.summary.map((p) => <p>{p}</p>)}

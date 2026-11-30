@@ -7,22 +7,24 @@ import StoryGrid from '../../components/stories/StoryGrid.astro';
 import { TOTAL_PARTICIPANTS } from '../../data/participants';
 
 const stories = (await getCollection('stories')).sort((a, b) => a.data.order - b.data.order);
+import RegisterNote from '../../components/interactions/RegisterNote.astro';
 ---
 <BaseLayout title="The Stories" description="Eight traveller stories drawn from thematic analysis of 26 conversations about home.">
   <header class="intro container container--wide grid-12">
     <div class="head">
       <p class="eyebrow">The Stories · {TOTAL_PARTICIPANTS} conversations</p>
       <h1>Headline findings: <em>Travellers</em></h1>
+      <RegisterNote kind="knowledge" />
     </div>
     <div class="text">
-      <p class="lead">Eight traveller "stories" stand out. Each story is drawn from thematic analysis across every conversation to date.</p>
+      <p class="lead">Eight traveller stories stood out. Each was drawn from reflexive thematic analysis across all 26 conversations, and describes these travellers, not people in general.</p>
       <p>Click through to see what's actually behind each one.</p>
     </div>
   </header>
 
   <section class="container container--wide list" aria-label="The eight stories">
     <StoryGrid stories={stories} />
-    <p class="footer-note">This full analysis draws from every conversation collected with travellers across the project.</p>
+    <p class="footer-note">This full analysis drew from every conversation collected with travellers across the project.</p>
   </section>
 </BaseLayout>
 

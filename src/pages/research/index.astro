@@ -16,8 +16,9 @@ const SECTIONS = [
   { id: 'conversations', title: 'How a conversation works' },
   { id: 'how-i-make-sense', title: 'How I make sense of it all' },
   { id: 'analysis', title: 'How the analysis was done' },
-  { id: 'position', title: 'Researcher position and reciprocity' },
+  { id: 'position', title: 'My position and reciprocity' },
   { id: 'limitations', title: "What this can (and can't) tell you" },
+  { id: 'transparency', title: 'Transparency and review' },
   { id: 'ethics', title: 'Ethics and references' },
 ];
 const num = (id: string) => String(SECTIONS.findIndex((s) => s.id === id) + 1).padStart(2, '0');
@@ -30,11 +31,13 @@ const CITED = [
   'Giddens (1991)', 'Mallett (2004)', 'Scannell and Gifford (2010)', 'Tedeschi & Calhoun',
 ];
 const L = R.limitations;
+import RegisterNote from '../../components/interactions/RegisterNote.astro';
 ---
 <BaseLayout title="The Research" description="How the Let's Talk About “Home” conversations were gathered, analysed and should be read.">
   <header class="intro container container--wide">
     <p class="eyebrow">The Research · {TOTAL_PARTICIPANTS} conversations</p>
     <h1>The Research</h1>
+      <RegisterNote kind="knowledge" />
   </header>
 
   <div class="layout container container--wide">
@@ -180,6 +183,7 @@ const L = R.limitations;
       <!-- 07 Limitations (WordPress accordion) -->
       <section id="limitations" aria-labelledby="h-limits">
         <h2 id="h-limits"><span class="n">{num('limitations')}</span>{title('limitations')}</h2>
+        <p class="lead-claim">The project  claims are grounded in the  cohort it  explored and are not  presented as universal truths about how people experience home.</p>
         <div class="accordion">
           <details open>
             <summary>A note on me</summary>
@@ -206,7 +210,30 @@ const L = R.limitations;
         </div>
       </section>
 
-      <!-- 08 Ethics and references -->
+      <!-- 08 Transparency and review: drafted by Claude from known facts, awaiting Bethany's review (30 Nov 2026) -->
+      <section id="transparency" aria-labelledby="h-transparency">
+        <h2 id="h-transparency"><span class="n">{num('transparency')}</span>{title('transparency')}</h2>
+        <div class="ethics">
+          <div>
+            <h3 class="sub">Audit trail</h3>
+            <div class="prose"><p>I kept a change log of the coding framework and my analytic decisions during the analysis. Dated versions will be published here.</p></div>
+          </div>
+          <div>
+            <h3 class="sub">Negative cases</h3>
+            <div class="prose"><p>I report cases that resist the main reading rather than smoothing them over. <a href={href('stories/when-home-is-lost/')}>When home is lost</a> is one: for Eduardo, the question of finding or creating home no longer applied. <a href={href('stories/its-never-the-room/')}>It's never the room</a> draws on negative-case coding across 17 of 26 conversations.</p></div>
+          </div>
+          <div>
+            <h3 class="sub">Independent review</h3>
+            <div class="prose"><p>I plan to ask experienced qualitative researchers to critique the method, independently of any institution.</p></div>
+          </div>
+          <div>
+            <h3 class="sub">A public record</h3>
+            <div class="prose"><p>This website is a versioned public archive. <a href="https://github.com/bethanysarana/home/commits/main">Its full change history is public</a>, so the project's evolution stays visible rather than being rewritten.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 Ethics and references -->
       <section id="ethics" aria-labelledby="h-ethics">
         <h2 id="h-ethics"><span class="n">{num('ethics')}</span>{title('ethics')}</h2>
         <div class="ethics">
@@ -343,6 +370,7 @@ const L = R.limitations;
   details .prose { padding-bottom: var(--space-5); }
 
   .ethics { display: grid; gap: 0; }
+  .lead-claim { margin: 0 0 var(--space-5); font-family: var(--font-display); font-size: var(--text-lead); }
   .refs { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-1); }
 
   @media (max-width: 1023px) {
