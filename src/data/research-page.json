@@ -74,7 +74,7 @@
  },
  "analysis": {
   "paras": [
-   "Data analysis followed the principles of reflexive thematic analysis (Braun & Clarke, 2006, 2019), applied flexibly rather than as a fixed procedure. Familiarisation was achieved through repeated close reading of each transcript. Codes were generated inductively at the level of the individual conversation, then compared and clustered across participants into candidate themes, which were revised, merged, or dropped as later readings complicated them. This process is documented in full, with dates, in the project's own change log, kept specifically so the analysis could be audited rather than only trusted.",
+   "Data analysis followed the principles of reflexive thematic analysis (Braun & Clarke, 2006, 2019), applied flexibly rather than as a fixed procedure.",
    "I read each transcript closely, generated codes within individual conversations, then compared and grouped them across participants to develop candidate themes. These were revised, merged or dropped as further readings complicated the picture.",
    "Every interpretative judgement was left visible and attributable where a code reflected my holistic reading of a conversation rather than a participant's direct statement.",
    "I documented the analytical progress in a dated change log."
@@ -120,5 +120,19 @@
   "audit": "I kept a change log of the coding framework and my analytic decisions during the analysis.",
   "negative": "I report cases that resist the main reading rather than smoothing them over. When home is lost is one: for Eduardo, the question of finding or creating home no longer applied. It's never the room draws on negative-case coding across 17 of 26 conversations.",
   "record": "This website is a versioned public archive so the project's evolution stays visible rather than being rewritten."
+ },
+ "dynamic": {
+  "paras": [
+   "This project does not separate me, the person asking what home means, from the person who has spent recent years dismantling my own fixed structures and building new ones, and that choice changes what kind of study this is.",
+   "It is not a survey of attitudes toward home conducted by a detached observer. It is an inquiry into what becomes visible about home when the person doing the asking, is experimenting with its dissolution and reconstruction.",
+   "How does this influence how to interpret the findings? What participants told a travelling interviewer embedded into the community could be different to what they might have told a formal outside researcher. Being an insider in the community gave me a particular kind of access, but also created a responsibility to examine how my own assumptions shaped what I heard and how I interpreted it. For example,"
+  ],
+  "bullets": [
+   "What challenged me: accounts that did not fit my expectations.",
+   "What changed my mind: conversations that demonstrably shifted my understanding.",
+   "What may have shaped my thinking: ways your presence, shared experience or debriefs influenced the accounts and the research process."
+  ],
+  "essays": "This is where storytelling comes in: my personal essays will reflexively describe these processes (and more).",
+  "tuned": "Stay tuned!"
  }
 }

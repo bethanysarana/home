@@ -253,7 +253,12 @@ const EXAMPLES = [
           <rect x="344" y="180" width="208" height="26" rx="13" class="f-them" /><text x="448" y="198" text-anchor="middle" class="lbl lbl-them">stories · reflections</text>
         </svg>
         <h3 class="sub">The dynamic</h3>
-        <div class="prose"><p class={long(position[0]) ? 'fold' : ''}>{position[0]}</p></div>
+        <div class="prose dynamic">
+          {R.dynamic.paras.map((p) => <p>{p}</p>)}
+          <ul>{R.dynamic.bullets.map((b) => <li>{b}</li>)}</ul>
+          <p set:html={linkify(R.dynamic.essays, [['my personal essays', '<a href="https://substack.com/@bethanysarana" rel="noopener">my personal essays</a>']])} />
+          <p>{R.dynamic.tuned}</p>
+        </div>
         <h3 class="sub">The setting</h3>
         <div class="prose"><p class={long(position[1]) ? 'fold' : ''} set:html={position[1]} /></div>
         <aside class="phase2"><span class="eyebrow">Phase 2 · planned</span><p class={long(position[2]) ? 'fold' : ''}>{position[2]}</p></aside>
@@ -534,6 +539,8 @@ const EXAMPLES = [
   .paths .ar { color: var(--purple); font-size: 1.2rem; }
   .paths li.ours { background: var(--purple); color: var(--white); border-color: var(--purple); }
   .paths li.ours .ar { color: var(--purple-light); }
+
+  .dynamic ul { margin: 0 0 var(--space-4); padding-left: 1.2em; display: grid; gap: var(--space-2); }
 
   /* 08 limits */
   .claim { margin: 0 0 var(--space-5); padding: var(--space-5) var(--space-6); background: var(--purple-deep); color: var(--white); border-radius: var(--radius-medium); font-family: var(--font-display); font-size: var(--text-lead); line-height: 1.4; }
