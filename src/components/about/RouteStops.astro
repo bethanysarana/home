@@ -1,0 +1,52 @@
+---
+// About → "Where it began" as a hand-drawn route with three stops (Bethany, 1 Dec 2026).
+// Paragraphs are Bethany's, unchanged; stop labels approved by her.
+// The dotted line draws itself as it scrolls into view; still for reduced motion.
+const STOPS = [
+  { label: '2024 · living and working nomadically',
+    text: 'I started living and working nomadically at the beginning of 2024. By the time I joined Wonderland in 2026 (a mobile volunteer community on the Philippine island of Siquijor) I was seriously contemplating my relationship with people and places in a way that made me question how I did (or didn’t) belong anywhere.' },
+  { label: '2026 · Wonderland, Siquijor',
+    text: 'I wanted to explore the construct of “home” through informal conversations with volunteers and fellow travellers. The community brought together people from diverse cultural and geographic backgrounds who were temporarily sharing space and experiences.' },
+  { label: 'Let’s talk about home',
+    text: "So I began an exploration of other people's relationships with home while examining my own. The research and the self-inquiry are not separate tracks. I designed the method to do both at once." },
+];
+---
+<div class="route" data-route>
+  <svg class="line" viewBox="0 0 40 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M20 4 C 4 40, 36 70, 20 105 S 4 165, 20 200 S 36 262, 20 296" vector-effect="non-scaling-stroke" />
+  </svg>
+  <ol>
+    {STOPS.map((s, i) => (
+      <li style={`--i:${i}`} class={i === STOPS.length - 1 ? 'last' : ''}>
+        <span class="dot" aria-hidden="true"></span>
+        <p class="label hand">{s.label}</p>
+        <p>{s.text}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-route]').forEach((el) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    el.classList.add('armed');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); } }), { threshold: 0.15 });
+    io.observe(el);
+  });
+</script>
+
+<style>
+  .route { position: relative; }
+  .line { position: absolute; left: 0; top: 0.6rem; width: 2.5rem; height: calc(100% - 1.2rem); overflow: visible; }
+  .line path { fill: none; stroke: var(--purple); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; opacity: 0.8; }
+  ol { list-style: none; margin: 0; padding: 0 0 0 3.5rem; display: grid; gap: var(--space-7); }
+  li { position: relative; }
+  .dot { position: absolute; left: -2.6rem; top: 0.45rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--paper); border: 2px solid var(--purple); }
+  li.last .dot { background: var(--purple); }
+  .label { margin: 0 0 var(--space-2); font-size: 1.6rem; line-height: 1.1; color: var(--purple); }
+  li p:last-child { margin: 0; }
+  .armed .line { clip-path: inset(0 0 100% 0); transition: clip-path 1.6s ease-in-out; }
+  .armed.in .line { clip-path: inset(0 0 0 0); }
+  .armed li { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s ease; transition-delay: calc(0.25s + var(--i) * 0.5s); }
+  .armed.in li { opacity: 1; transform: none; }
+</style>

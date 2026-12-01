@@ -8,6 +8,7 @@ import A from '../../data/about.json';
 import { SITE } from '../../data/site';
 import { href } from '../../data/navigation';
 import IdentityPuzzle from '../../components/about/IdentityPuzzle.astro';
+import RouteStops from '../../components/about/RouteStops.astro';
 const STRANDS = [
   { title: 'Research',
     text: ['Qualitative research into home, belonging, identity and movement. Twenty-six in-depth conversations, reflexive thematic analysis, qualitative interpretation and an integrated research report.'],
@@ -26,7 +27,6 @@ const STRANDS = [
     <div class="head">
       <h1>About</h1>
       <p class="name hand">{SITE.author}</p>
-      <p class="question">{A.wpQuestion}</p>
     </div>
     <figure class="portrait">
       <img src={href(SITE.heroImage)} alt="A thatched wooden shelter looking out over bamboo huts and A-frame cabins, with a pot of tea on the table" width="1600" height="900" loading="eager" />
@@ -35,7 +35,7 @@ const STRANDS = [
 
   <section class="container container--wide bg identity" aria-labelledby="me-h">
     <h2 id="me-h">Scientist · Storyteller · Artist · Explorer</h2>
-    <p class="lead opener">My inner scientist, storyteller and artist are three expressions of one identity.</p>
+    <p class="lead opener">Three expressions of one identity</p>
     <div class="id-grid">
       <IdentityPuzzle />
       <div class="notes">
@@ -48,15 +48,13 @@ const STRANDS = [
         </div>
       </div>
     </div>
-    <p class="lead closer">I am now exploring what happens when I bring that same analytical rigour to the architecture of everyday life.</p>
+    <p class="lead closer">I am now exploring what happens when I apply analytical rigour to understanding the architecture of everyday life.</p>
   </section>
 
   <section class="container container--wide grid-12 bg" aria-labelledby="origin-h">
     <div class="side"><h2 id="origin-h">Where it began</h2></div>
     <div class="main">
-      <p>I started living and working nomadically at the beginning of 2024. By the time I joined Wonderland in 2026 (a mobile volunteer community on the Philippine island of Siquijor) I was seriously contemplating my relationship with people and places in a way that made me question how I did (or didn’t) belong anywhere.</p>
-      <p>I wanted to explore the construct of “home” through informal conversations with volunteers and fellow travellers. The community brought together people from diverse cultural and geographic backgrounds who were temporarily sharing space and experiences.</p>
-      <p>So I began an exploration of other people's relationships with home while examining my own. The research and the self-inquiry are not separate tracks. I designed the method to do both at once.</p>
+      <RouteStops />
     </div>
   </section>
 
@@ -83,13 +81,16 @@ const STRANDS = [
     <div class="main">
       <p>This is an independent project, developed without a university host or grant dependency. Its research, writing, artwork and digital archive are developed and maintained independently.</p>
       <p>The project produces three kinds of output, held to different standards:</p>
-      <ol class="outputs">
-        <li>knowledge (the coded findings, with bounded claims),</li>
-        <li>literature (essays, judged by craft)</li>
-        <li>art (aesthetic experimentation, not evidence).</li>
-      </ol>
-      <p>I am interested in the spaces between disciplines, the questions that emerge when we look at familiar things differently, and the unexpected connections that become visible when we bring different ways of thinking together.</p>
+      <ul class="output-cards">
+        <li class="oc knowledge"><h3>Knowledge</h3><p>the coded findings, with bounded claims</p></li>
+        <li class="oc literature"><h3>Literature</h3><p>essays, judged by craft</p></li>
+        <li class="oc art"><h3>Art</h3><p>aesthetic experimentation, not evidence</p></li>
+      </ul>
     </div>
+  </section>
+
+  <section class="container container--wide closing-quote" aria-label="Closing">
+    <p>I am interested in the spaces between disciplines, the questions that emerge when we look at familiar things differently, and the unexpected connections that become visible when we bring different ways of thinking together.</p>
   </section>
 </BaseLayout>
 
@@ -106,8 +107,8 @@ const STRANDS = [
   .side h2 { margin: 0; font-size: var(--text-h3); }
   .main { grid-column: 6 / -1; max-width: 42rem; }
   .main p { margin: 0 0 var(--space-5); }
-  .identity h2 { margin: 0 0 var(--space-4); font-size: var(--text-h3); }
-  .opener { margin: 0 0 var(--space-7); max-width: none; font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.6rem); line-height: 1.25; }
+  .identity h2 { margin: 0 0 var(--space-3); font-size: var(--text-h2); }
+  .opener { margin: 0 0 var(--space-7); max-width: none; color: var(--text-muted); }
   .closer { margin: var(--space-7) 0 0; max-width: none; }
   .id-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
   .notes { display: grid; gap: var(--space-6); }
@@ -116,7 +117,16 @@ const STRANDS = [
   .note p:last-child { margin-bottom: 0; }
   .story-art-note { border-image: linear-gradient(to bottom, var(--pink) 50%, var(--yellow) 50%) 1; }
   @media (max-width: 1023px) { .id-grid { grid-template-columns: 1fr; gap: var(--space-7); } }
-  .outputs { margin: 0 0 var(--space-5); padding-left: 1.4em; display: grid; gap: var(--space-2); }
+  .output-cards { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  .oc { padding: var(--space-5); border-radius: var(--radius-medium); }
+  .oc h3 { margin: 0 0 var(--space-2); font-size: var(--text-lead); }
+  .oc p { margin: 0; font-size: var(--text-small); }
+  .oc.knowledge { background: var(--purple); color: var(--white); }
+  .oc.literature { background: var(--pink); }
+  .oc.art { background: var(--yellow); }
+  .closing-quote { padding-block: var(--space-9); border-top: 1px solid var(--rule); }
+  .closing-quote p { margin: 0; max-width: 60rem; font-family: var(--font-display); font-style: italic; font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem); line-height: 1.3; color: var(--purple); }
+  @media (max-width: 767px) { .output-cards { grid-template-columns: 1fr; } }
   .strands { padding-block: var(--space-9); border-top: 1px solid var(--rule); }
   .strands h2 { margin: 0 0 var(--space-6); }
   .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap); }
