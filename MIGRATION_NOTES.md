@@ -276,3 +276,4 @@ Applied Bethany's decisions on Claude's DNA review, item by item:
 - Labels under page titles are now small puzzle-piece tags (meaning) instead of rounded pills.
 - AI panel: "I used Claude (free plan) in April 2026." (Bethany).
 - 1 Dec 2026 (later): Research §06 first paragraph shortened (Bethany); §07 "The dynamic" replaced with Bethany's new text (three paragraphs, three bullets, essays link to Substack, "Stay tuned!"). Not applied, awaiting her yes: "your presence" → "my presence"; comma after "the person doing the asking".
+- 1 Dec 2026 (later): "The dynamic": "…and that choice defines the study."; "It is not a survey…" sentence removed (Bethany).
