@@ -1,0 +1,78 @@
+---
+// The four pieces of the project (Bethany, 1 Dec 2026): Scientist, Artist,
+// Storyteller and Explorer interlock into one square. Each piece links to
+// where that part of the project lives. Colours match the register labels
+// under page titles (RegisterNote.astro).
+import { href } from '../../data/navigation';
+interface Props { size?: 'large' | 'small' }
+const { size = 'large' } = Astro.props;
+const ESSAYS = 'https://substack.com/@bethanysarana';
+type L = { label: string; to?: string; external?: boolean };
+const PIECES: { id: string; name: string; tag: string; links: L[]; path: string }[] = [
+  { id: 'scientist', name: 'Scientist', tag: 'Knowledge',
+    links: [{ label: 'The Stories', to: 'stories/' }, { label: 'What Emerges', to: 'what-emerges/' }, { label: 'The Research', to: 'research/' }],
+    path: 'M0 0 L100 0 L100 38 C108 34 116 40 116 50 C116 60 108 66 100 62 L100 100 L62 100 C66 92 60 84 50 84 C40 84 34 92 38 100 L0 100 Z' },
+  { id: 'artist', name: 'Artist', tag: 'Art: my interpretation',
+    links: [{ label: 'Project Gallery', to: 'project-gallery/' }, { label: 'Story artworks (to come)' }],
+    path: 'M100 0 L200 0 L200 100 L162 100 C166 108 160 116 150 116 C140 116 134 108 138 100 L100 100 L100 62 C108 66 116 60 116 50 C116 40 108 34 100 38 Z' },
+  { id: 'storyteller', name: 'Storyteller', tag: 'Literature',
+    links: [{ label: 'Personal essays', to: ESSAYS, external: true }],
+    path: 'M0 100 L38 100 C34 92 40 84 50 84 C60 84 66 92 62 100 L100 100 L100 138 C92 134 84 140 84 150 C84 160 92 166 100 162 L100 200 L0 200 Z' },
+  { id: 'explorer', name: 'Explorer', tag: 'Personal reflection',
+    links: [{ label: 'Personal essays', to: ESSAYS, external: true }, { label: 'Fieldnotes', to: 'fieldnotes/' }],
+    path: 'M100 100 L138 100 C134 108 140 116 150 116 C160 116 166 108 162 100 L200 100 L200 200 L100 200 L100 162 C92 166 84 160 84 150 C84 140 92 134 100 138 Z' },
+];
+---
+<div class={`puzzle puzzle--${size}`}>
+  <svg class="shapes" viewBox="-2 -2 204 204" aria-hidden="true">
+    {PIECES.map((p) => <path class={`shape ${p.id}`} d={p.path} />)}
+  </svg>
+  <ul class="cells">
+    {PIECES.map((p) => (
+      <li class={`cell ${p.id}`}>
+        <h3 class="name">{p.name}</h3>
+        <p class="tag">{p.tag}</p>
+        <ul class="links">
+          {p.links.map((l) => (
+            <li>
+              {l.to ? (
+                <a href={l.external ? l.to : href(l.to)} {...(l.external ? { rel: 'noopener' } : {})}>{l.label} <span aria-hidden="true">→</span></a>
+              ) : <span class="soon">{l.label}</span>}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .puzzle { position: relative; width: 100%; max-width: 34rem; aspect-ratio: 1; margin-inline: auto; }
+  .puzzle--small { max-width: 24rem; }
+  .shapes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .shape { stroke: var(--paper); stroke-width: 1.5; stroke-linejoin: round; transition: transform 0.2s ease; transform-box: fill-box; transform-origin: center; }
+  .shape.scientist { fill: var(--purple); }
+  .shape.artist { fill: var(--yellow); }
+  .shape.storyteller { fill: var(--pink); }
+  .shape.explorer { fill: var(--blue); }
+  .cells { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .cell { position: relative; display: flex; flex-direction: column; padding: 9% 12% 17% 9%; color: var(--ink); }
+  .cell.artist { padding: 9% 9% 12% 14%; }
+  .cell.storyteller { padding: 14% 12% 9% 9%; }
+  .cell.explorer { padding: 14% 9% 9% 14%; }
+  .cell.scientist, .cell.explorer { color: var(--white); }
+  .name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.15rem, 0.9rem + 1.4vw, 1.9rem); line-height: 1.1; }
+  .tag { margin: 0.35em 0 0; font-size: clamp(0.6rem, 0.55rem + 0.25vw, 0.75rem); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+  .links { list-style: none; margin: auto 0 0; padding: 0; display: grid; gap: 0.2em; font-size: clamp(0.78rem, 0.7rem + 0.35vw, 0.95rem); }
+  .links a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .links a:hover { border-bottom-width: 2px; }
+  .links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .soon { opacity: 0.75; font-style: italic; }
+  .puzzle--small .name { font-size: clamp(1rem, 0.85rem + 0.8vw, 1.4rem); }
+  .puzzle--small .links { font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.85rem); }
+  .puzzle:has(.cell.scientist:hover, .cell.scientist:focus-within) .shape.scientist,
+  .puzzle:has(.cell.artist:hover, .cell.artist:focus-within) .shape.artist,
+  .puzzle:has(.cell.storyteller:hover, .cell.storyteller:focus-within) .shape.storyteller,
+  .puzzle:has(.cell.explorer:hover, .cell.explorer:focus-within) .shape.explorer { transform: translateY(-1.5px) scale(1.015); }
+  @media (prefers-reduced-motion: reduce) { .shape { transition: none; } .puzzle .shape { transform: none !important; } }
+</style>

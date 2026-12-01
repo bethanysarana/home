@@ -1,0 +1,17 @@
+---
+// "How the project works" (Bethany, 1 Dec 2026): the four interlocking pieces.
+import PuzzleSquare from '../interactions/PuzzleSquare.astro';
+import { href, isReady } from '../../data/navigation';
+---
+<section class="how section" aria-labelledby="how-heading">
+  <div class="container container--wide">
+    <h2 id="how-heading">How the project works</h2>
+    <PuzzleSquare />
+    {isReady('research/') && <p class="more"><a class="arrow-link" href={href('research/#pieces')}>More on this <span aria-hidden="true">→</span></a></p>}
+  </div>
+</section>
+
+<style>
+  .how h2 { margin: 0 0 var(--space-7); text-align: center; }
+  .more { margin: var(--space-7) 0 0; text-align: center; }
+</style>

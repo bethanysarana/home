@@ -1,6 +1,7 @@
 ---
 // One-line note telling readers which register a page belongs to
 // (Report 4 §4.8: knowledge, literature, art). Wording approved by Bethany, 30 Nov 2026.
+// Colours match the puzzle pieces (PuzzleSquare.astro): Scientist purple, Artist yellow, Explorer blue.
 const NOTES = {
   knowledge: 'Knowledge: bounded claims about 26 travellers at Wonderland.',
   art: 'Art: my interpretation.',
@@ -12,5 +13,8 @@ const { kind } = Astro.props;
 <p class={`register register--${kind}`}>{NOTES[kind]}</p>
 
 <style>
-  .register { display: inline-block; margin: var(--space-3) 0 0; padding: 0.2rem 0.7rem; border: 1px solid currentColor; border-radius: 999px; font-size: var(--text-caption); font-weight: 600; letter-spacing: 0.04em; opacity: 0.8; }
+  .register { display: inline-block; margin: var(--space-3) 0 0; padding: 0.2rem 0.75rem; border-radius: 999px; font-size: var(--text-caption); font-weight: 600; letter-spacing: 0.04em; }
+  .register--knowledge { background: var(--purple); color: var(--white); }
+  .register--art { background: var(--yellow); color: var(--ink); }
+  .register--reflection { background: var(--blue); color: var(--white); }
 </style>

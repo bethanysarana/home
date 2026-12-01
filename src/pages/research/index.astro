@@ -9,9 +9,11 @@ import { DEMOGRAPHICS } from '../../data/demographics';
 import { TOTAL_PARTICIPANTS } from '../../data/participants';
 import { href } from '../../data/navigation';
 import { ETHICS } from '../../data/ethics';
+import PuzzleSquare from '../../components/interactions/PuzzleSquare.astro';
 
 const SECTIONS = [
   { id: 'origins', title: 'Project origins' },
+  { id: 'pieces', title: 'How the project works' },
   { id: 'who-took-part', title: 'Who took part' },
   { id: 'conversations', title: 'How a conversation works' },
   { id: 'how-i-make-sense', title: 'How I make sense of it all' },
@@ -76,7 +78,17 @@ import RegisterNote from '../../components/interactions/RegisterNote.astro';
         <p class="note"><a href="#limitations">{R.groups.note}</a></p>
       </section>
 
-      <!-- 02 Who took part -->
+      <!-- 02 The four pieces (Bethany, 1 Dec 2026); explanation pending her approval -->
+      <section id="pieces" aria-labelledby="h-pieces">
+        <h2 id="h-pieces"><span class="n">{num('pieces')}</span>{title('pieces')}</h2>
+        <PuzzleSquare size="small" />
+        <aside class="placeholder" aria-label="Placeholder">
+          <span class="eyebrow">To come</span>
+          <p>Placeholder: explanation of the four pieces to come.</p>
+        </aside>
+      </section>
+
+      <!-- 03 Who took part -->
       <section id="who-took-part" aria-labelledby="h-who">
         <h2 id="h-who"><span class="n">{num('who-took-part')}</span>{title('who-took-part')}</h2>
         <p class="caption">{R.demographicsHeading}</p>

@@ -248,3 +248,10 @@ Applied Bethany's decisions on Claude's DNA review, item by item:
 - Fieldnotes card "Research Shift" → "Integrating three practices" / "Science, story and art in conversation."
 - About restructured (pending Bethany's rewrite): question, "Scientist, storyteller, artist" in first person, credentials as tags only (CV paragraph and WordPress credentials paragraph removed), origin, three strands (strand 3 retitled per DNA 1.7), simplified registers paragraph. Report 4 impact paragraph removed (third person, "transition from formal scientific research" framing).
 - **Pending Bethany's later review:** Identity Cartographer review of the hero wording and positioning.
+
+## Bethany's edits and the four pieces (1 Dec 2026)
+- Hero, stories introduction, card 02 ("Curiosity") and "Where will this go?" (Completed: The Project Gallery; Upcoming: Personal essays → Substack, Story artworks, second phase with the island's local community members): Bethany's wording, exactly.
+- "How the project works" (`HowItWorks.astro`, `PuzzleSquare.astro`): four interlocking pieces in a square. Scientist purple (Knowledge → The Stories, What Emerges, The Research), Artist yellow (Art: my interpretation → Project Gallery, Story artworks to come), Storyteller pink (Literature → personal essays), Explorer blue `#2E6DB4` (Personal reflection → personal essays, Fieldnotes). "More on this →" links to The Research → How the project works.
+- Register labels under page titles now take the piece colours (purple, yellow, blue).
+- **Pending Bethany:** the explanation of the four pieces on The Research (placeholder now; Claude drafts, Bethany approves). Fieldnotes to host her Substack essays as cards with an image and header (later).
+- Wording added (for approval): "How the project works", "More on this", "Story artworks (to come)", "Literature" (piece label).

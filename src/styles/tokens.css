@@ -16,6 +16,7 @@
 
   /* Shades derived from the palette (not new hues) */
   --purple-deep: #2B1F63;    /* purple, darkened, for large dark fields */
+  --blue: #2E6DB4;           /* Explorer piece (Bethany, 1 Dec 2026) */
   --purple-tint: #ECE8F8;    /* purple at ~12% on white */
   --pink-tint: #FCEEFB;
   --yellow-tint: #FFF9C9;
