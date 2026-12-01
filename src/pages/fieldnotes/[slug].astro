@@ -9,6 +9,6 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props;
 ---
-<BaseLayout title={entry.data.title} description={entry.data.summary}>
+<BaseLayout family="blue" title={entry.data.title} description={entry.data.summary}>
   <FieldnoteArticle entry={entry} />
 </BaseLayout>

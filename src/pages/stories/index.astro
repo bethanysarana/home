@@ -9,7 +9,7 @@ import { TOTAL_PARTICIPANTS } from '../../data/participants';
 const stories = (await getCollection('stories')).sort((a, b) => a.data.order - b.data.order);
 import RegisterNote from '../../components/interactions/RegisterNote.astro';
 ---
-<BaseLayout title="The Stories" description="Eight traveller stories drawn from thematic analysis of 26 conversations about home.">
+<BaseLayout family="purple" title="The Stories" description="Eight traveller stories drawn from thematic analysis of 26 conversations about home.">
   <header class="intro container container--wide grid-12">
     <div class="head">
       <p class="eyebrow">The Stories · {TOTAL_PARTICIPANTS} conversations</p>

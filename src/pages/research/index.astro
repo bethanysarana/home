@@ -74,7 +74,7 @@ const EXAMPLES = [
   'Essentialist: I coded what people said as their account of home. Constructionist: because I shared emerging patterns in the debrief, later conversations may have echoed them, so I treated that as part of the context.',
 ];
 ---
-<BaseLayout title="The Research" description="How the Let's Talk About “Home” conversations were gathered, analysed and should be read.">
+<BaseLayout family="purple" title="The Research" description="How the Let's Talk About “Home” conversations were gathered, analysed and should be read.">
   <header class="intro container container--wide">
     <h1>The Research</h1>
     <RegisterNote kind="knowledge" />
@@ -310,7 +310,7 @@ const EXAMPLES = [
               </ul>
             </div>
           </div>
-          <p>Transcripts were pseudonymised before the AI saw them. I checked every quote against the transcript myself.</p>
+          <p>I used Claude (free plan) in April 2026. Transcripts were pseudonymised before the AI saw them. I checked every quote against the transcript myself.</p>
         </div>
       </section>
 
@@ -393,9 +393,9 @@ const EXAMPLES = [
   /* Contents */
   .toc { position: sticky; top: 5.5rem; align-self: start; padding-top: var(--space-7); display: grid; gap: var(--space-4); }
   .toc-title { margin: 0 0 var(--space-2); padding: 0.15rem 0.6rem; display: inline-block; border-radius: 999px; font-size: var(--text-caption); font-weight: 600; letter-spacing: 0.06em; }
-  .toc-ch.tone-yellow .toc-title { background: var(--yellow); }
-  .toc-ch.tone-pink .toc-title { background: var(--pink); }
-  .toc-ch.tone-purple .toc-title { background: var(--purple); color: var(--white); }
+  .toc-ch.tone-yellow .toc-title { background: var(--t3-bg); }
+  .toc-ch.tone-pink .toc-title { background: var(--t2-bg); }
+  .toc-ch.tone-purple .toc-title { background: var(--t1-bg); color: var(--t1-fg); }
   .toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--rule); }
   .toc a { display: flex; gap: var(--space-3); padding: 0.35rem 0 0.35rem var(--space-3); margin-left: -2px; border-left: 2px solid transparent; font-size: var(--text-small); color: var(--ink); text-decoration: none; line-height: 1.3; }
   .toc a:hover, .toc a.active { color: var(--purple); border-left-color: var(--purple); }
@@ -408,9 +408,9 @@ const EXAMPLES = [
   .chapter { margin-top: var(--space-8); padding: var(--space-6) var(--space-6); border-radius: var(--radius-medium); }
   .chapter span { font-size: var(--text-caption); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
   .chapter h2 { margin: var(--space-1) 0 0; font-size: var(--text-h1, 2.6rem); }
-  .chapter.tone-yellow { background: var(--yellow); }
-  .chapter.tone-pink { background: var(--pink); }
-  .chapter.tone-purple { background: var(--purple-deep); color: var(--white); }
+  .chapter.tone-yellow { background: var(--t3-bg); }
+  .chapter.tone-pink { background: var(--t2-bg); }
+  .chapter.tone-purple { background: var(--t1-bg); color: var(--t1-fg); }
   section { padding-top: var(--space-8); scroll-margin-top: 5rem; }
   section + section { margin-top: var(--space-6); border-top: 1px solid var(--rule); }
   section > h2 { display: flex; gap: var(--space-4); align-items: baseline; margin: 0 0 var(--space-5); font-size: var(--text-h2); }
@@ -427,7 +427,7 @@ const EXAMPLES = [
   .photo img { width: 100%; height: auto; max-height: 26rem; object-fit: cover; border-radius: var(--radius-medium); }
   .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
   .tiles li { display: flex; gap: var(--space-3); padding: var(--space-4); background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius-small); font-size: var(--text-small); }
-  .tn { flex: none; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--yellow); font-weight: 600; }
+  .tn { flex: none; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--purple-light); font-weight: 600; }
   .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
   .group { position: relative; padding: var(--space-5); border-radius: var(--radius-medium); }
   .group.done { background: var(--purple-tint); border: 1.5px solid var(--purple); }
@@ -446,8 +446,8 @@ const EXAMPLES = [
   .dots-fig { margin: var(--space-3) 0 var(--space-6); }
   .dots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 30rem; }
   .dot { display: inline-block; width: 1.6rem; height: 1.6rem; border-radius: 50%; }
-  .age-purple { background: var(--purple); } .age-pink { background: var(--pink); } .age-yellow { background: var(--yellow); }
-  .age-blue { background: var(--blue); } .age-ink { background: var(--ink); }
+  .age-purple { background: var(--purple-deep); } .age-pink { background: var(--purple); } .age-yellow { background: #8A79D3; }
+  .age-blue { background: var(--purple-light); } .age-ink { background: var(--purple-tint); border: 1px solid var(--purple-light); }
   .dot.pending { border: 2px dashed var(--rule-strong); background: transparent; }
   .legend { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-caption); color: var(--text-muted); }
   .legend .dot { width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; vertical-align: -1px; }
@@ -471,7 +471,7 @@ const EXAMPLES = [
   .qcard button:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
   .front, .back { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-5); border-radius: var(--radius-medium); backface-visibility: hidden; transition: transform 0.5s; }
   .front { background: var(--purple); color: var(--white); }
-  .q1 .front { background: var(--blue); }
+  .q1 .front { background: #6B57C2; }
   .q2 .front { background: var(--purple-deep); }
   .front .eyebrow { color: inherit; font-size: var(--text-small); }
   .hint { font-size: var(--text-caption); opacity: 0.8; }
@@ -489,7 +489,7 @@ const EXAMPLES = [
   .stage img { display: block; width: 100%; height: auto; }
   .marker { position: absolute; transform: translate(-50%, 0); width: 1.75rem; aspect-ratio: 1; padding: 0; border-radius: 50%; border: 2px solid var(--white); background: var(--purple); color: var(--white); font: 600 0.8rem/1 var(--font-body); cursor: pointer; }
   .marker[aria-pressed='true'] { background: var(--ink); }
-  .marker:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .marker:focus-visible { outline: 3px solid var(--purple-light); outline-offset: 2px; }
   .panel { margin-top: var(--space-3); padding: var(--space-5); background: var(--white); border: 1px solid var(--rule-strong); border-left: 4px solid var(--purple); border-radius: var(--radius-small); }
   .panel h3 { margin: 0 0 var(--space-2); font-size: var(--text-lead); font-family: var(--font-body); font-weight: 600; }
   .panel p { margin: 0; }
@@ -533,7 +533,7 @@ const EXAMPLES = [
   .paths li { display: flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-4) var(--space-3); border: 1px solid var(--rule-strong); border-radius: var(--radius-small); font-size: var(--text-small); text-align: center; }
   .paths .ar { color: var(--purple); font-size: 1.2rem; }
   .paths li.ours { background: var(--purple); color: var(--white); border-color: var(--purple); }
-  .paths li.ours .ar { color: var(--yellow); }
+  .paths li.ours .ar { color: var(--purple-light); }
 
   /* 08 limits */
   .claim { margin: 0 0 var(--space-5); padding: var(--space-5) var(--space-6); background: var(--purple-deep); color: var(--white); border-radius: var(--radius-medium); font-family: var(--font-display); font-size: var(--text-lead); line-height: 1.4; }
@@ -542,8 +542,8 @@ const EXAMPLES = [
   .ts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: var(--radius-medium); overflow: hidden; }
   .ts { padding: var(--space-5); }
   .ts p { margin: var(--space-2) 0 0; font-size: var(--text-small); }
-  .ts.strength { background: var(--yellow); }
-  .ts.limit { background: var(--pink); }
+  .ts.strength { background: var(--purple-tint); }
+  .ts.limit { background: var(--purple-light); }
 
   /* 09 transparency */
   .ttiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }

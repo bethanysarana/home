@@ -7,12 +7,14 @@ import { SITE } from '../data/site';
 import { href } from '../data/navigation';
 
 interface Props {
+  /** Colour family for the page: 'all' (default), 'purple', 'yellow', 'blue', 'pink'. */
+  family?: 'all' | 'purple' | 'yellow' | 'blue' | 'pink';
   title?: string;
   description?: string;
   /** Keep development pages (e.g. the style guide) out of search engines. */
   noindex?: boolean;
 }
-const { title, description = SITE.description, noindex = false } = Astro.props;
+const { title, description = SITE.description, noindex = false, family = 'all' } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Link-preview thumbnail (Bethany, 26 Nov 2026): the homepage hero photo, 1200×630.
@@ -43,7 +45,7 @@ const shareImage = new URL(href('images/share/share.jpg'), Astro.site);
     <meta property="og:image:alt" content="A thatched wooden shelter looking out over bamboo huts and A-frame cabins, with a pot of tea on the table" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body class={`family-${family}`}>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main" tabindex="-1">

@@ -25,7 +25,7 @@ const extras = extrasFor(story.id);
 const tone = toneFor(d.order);
 const { Content } = await render(story);
 ---
-<BaseLayout title={d.label} description={d.headline}>
+<BaseLayout family="purple" title={d.label} description={d.headline}>
   <article>
     <StoryHeader label={d.label} headline={d.headline} summary={d.summary} />
     {extras.openingQuote && <OpeningQuote text={extras.openingQuote.text} by={extras.openingQuote.by} tone={tone} />}

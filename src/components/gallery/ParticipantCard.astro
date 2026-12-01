@@ -230,7 +230,7 @@ const pending = !p.artwork;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--purple);
+    color: var(--accent);
   }
   .row dd { margin: 1px 0 0; font-size: var(--text-small); line-height: 1.45; }
   .row dd.note { font-family: var(--font-display); font-style: italic; color: var(--text-muted); }
@@ -241,14 +241,14 @@ const pending = !p.artwork;
     padding: 0 8px;
     font-size: 0.68rem;
     font-style: normal;
-    border: 1px dashed var(--purple);
+    border: 1px dashed var(--accent);
     border-radius: var(--radius-pill);
-    color: var(--purple);
+    color: var(--accent);
     vertical-align: 1px;
   }
   .bio { margin: 0; font-size: var(--text-small); line-height: 1.5; }
   .card-stories ul { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 12px; }
-  .card-stories a { font-size: var(--text-small); font-weight: 600; color: var(--purple); }
+  .card-stories a { font-size: var(--text-small); font-weight: 600; color: var(--accent); }
 
   .card-inner[data-flipped='true'] .front { transform: rotateY(-180deg); }
   .card-inner[data-flipped='true'] .back { transform: rotateY(0deg); }
@@ -261,14 +261,14 @@ const pending = !p.artwork;
   }
 
   /* Dashed border where a tag is the researcher's interpretive read */
-  .card.provenance-inferred .face { border: 1.5px dashed var(--purple); }
+  .card.provenance-inferred .face { border: 1.5px dashed var(--accent); }
   .card.provenance-inferred::after {
     content: "my read";
     position: absolute;
     top: 10px;
     right: 10px;
     z-index: 3;
-    background: var(--purple);
+    background: var(--accent);
     color: var(--white);
     font-size: 0.68rem;
     font-weight: 600;
@@ -284,7 +284,7 @@ const pending = !p.artwork;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--purple);
+    color: var(--accent);
   }
 
   @media (max-width: 560px) {

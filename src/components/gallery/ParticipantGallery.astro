@@ -64,11 +64,11 @@ const lenses = Object.entries(TIER2.lenses) as [keyof typeof TIER2.lenses, (type
   .sort-heading { font-size: var(--text-h3); margin-bottom: var(--space-6); }
   .controls { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-7); }
   .tier-heading { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-1); font-family: var(--font-sans); font-size: var(--text-body); font-weight: 600; }
-  .step { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--purple); color: var(--white); font-size: 0.78rem; }
+  .step { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--accent); color: var(--white); font-size: 0.78rem; }
   .tier-caption { margin: 0 0 var(--space-4); font-size: var(--text-small); color: var(--text-muted); font-family: var(--font-display); font-style: italic; }
   .lens-switch { display: inline-flex; padding: 3px; border-radius: var(--radius-pill); background: var(--purple-tint); margin-bottom: var(--space-3); }
-  .lens { border: 0; background: transparent; padding: 0.45em 1em; border-radius: var(--radius-pill); font-size: var(--text-small); font-weight: 600; color: var(--purple); cursor: pointer; }
-  .lens[aria-pressed='true'] { background: var(--purple); color: var(--white); }
+  .lens { border: 0; background: transparent; padding: 0.45em 1em; border-radius: var(--radius-pill); font-size: var(--text-small); font-weight: 600; color: var(--accent); cursor: pointer; }
+  .lens[aria-pressed='true'] { background: var(--accent); color: var(--white); }
   .lens-explainer { font-size: var(--text-caption); color: var(--text-muted); margin: 0 0 var(--space-3); }
   .filter-count { margin: var(--space-6) 0 0; font-size: var(--text-small); font-weight: 600; }
 

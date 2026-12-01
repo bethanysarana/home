@@ -13,8 +13,11 @@ const { kind } = Astro.props;
 <p class={`register register--${kind}`}>{NOTES[kind]}</p>
 
 <style>
-  .register { display: inline-block; margin: var(--space-3) 0 0; padding: 0.2rem 0.75rem; border-radius: 999px; font-size: var(--text-caption); font-weight: 600; letter-spacing: 0.04em; }
+  /* A small puzzle piece: the colour means something (Bethany, 1 Dec 2026). */
+  .register { position: relative; display: inline-block; margin: var(--space-3) 0 0 0.45rem; padding: 0.3rem 1rem 0.3rem 0.9rem; border-radius: 3px; font-size: var(--text-caption); font-weight: 600; letter-spacing: 0.04em; --hole: var(--paper); }
+  .register::before { content: ''; position: absolute; left: -0.4rem; top: 50%; width: 0.8rem; height: 0.8rem; margin-top: -0.4rem; border-radius: 50%; background: var(--hole); }
+  .register::after { content: ''; position: absolute; right: -0.4rem; top: 50%; width: 0.8rem; height: 0.8rem; margin-top: -0.4rem; border-radius: 50%; background: inherit; }
   .register--knowledge { background: var(--purple); color: var(--white); }
-  .register--art { background: var(--yellow); color: var(--ink); }
+  .register--art { background: var(--yellow-deep); color: var(--white); --hole: var(--t1-bg); }
   .register--reflection { background: var(--blue); color: var(--white); }
 </style>

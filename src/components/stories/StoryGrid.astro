@@ -68,15 +68,15 @@ const items = stories.map((s, i) => ({ s, span: SPANS[i] ?? 4, tone: toneFor(s.d
   }
   .more { font-size: var(--text-small); font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; white-space: nowrap; }
 
-  .tone-purple a { background: var(--purple-deep); color: var(--white); }
-  .tone-purple .label { color: var(--yellow); }
-  .tone-purple .summary { color: rgba(255, 255, 255, 0.82); }
-  .tone-pink a { background: var(--pink); }
-  .tone-pink .label { color: var(--purple); }
-  .tone-yellow a { background: var(--yellow); }
-  .tone-yellow .label { color: var(--purple); }
+  .tone-purple a { background: var(--t1-bg); color: var(--t1-fg); }
+  .tone-purple .label { color: var(--t1-label); }
+  .tone-purple .summary { color: var(--t1-fg); opacity: 0.85; }
+  .tone-pink a { background: var(--t2-bg); color: var(--t2-fg); }
+  .tone-pink .label { color: var(--accent); }
+  .tone-yellow a { background: var(--t3-bg); color: var(--t3-fg); }
+  .tone-yellow .label { color: var(--accent); }
   .tone-paper a { background: var(--paper); outline: 1px solid var(--rule-strong); outline-offset: -1px; }
-  .tone-paper .label { color: var(--purple); }
+  .tone-paper .label { color: var(--accent); }
   .tone-pink .summary, .tone-yellow .summary, .tone-paper .summary { color: #3B3B3B; }
 
   @media (max-width: 1023px) {

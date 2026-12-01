@@ -8,7 +8,7 @@ import RegisterNote from '../../components/interactions/RegisterNote.astro';
 <header class="story-header container container--wide grid-12">
   <p class="eyebrow crumbs"><a href={href('stories/')}>The Stories</a> <span aria-hidden="true">/</span> {label}</p>
   <h1 class="headline">{headline}</h1>
-      <RegisterNote kind="knowledge" />
+  <div class="register-row"><RegisterNote kind="knowledge" /></div>
   <div class="standfirst">
     <p class="lead">{summary}</p>
   </div>
@@ -20,6 +20,7 @@ import RegisterNote from '../../components/interactions/RegisterNote.astro';
   .crumbs a { text-decoration: none; color: var(--text-muted); }
   .crumbs a:hover { color: var(--ink); text-decoration: underline; }
   .headline { grid-column: 1 / span 10; font-size: clamp(2.5rem, 1.6rem + 3.8vw, 5.25rem); margin: 0 0 var(--space-7); }
+  .register-row { grid-column: 1 / -1; margin: calc(var(--space-6) * -1) 0 var(--space-6); }
   .standfirst { grid-column: 5 / span 7; }
   .lead { margin: 0; }
   @media (max-width: 1023px) {

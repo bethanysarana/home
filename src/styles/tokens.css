@@ -113,3 +113,49 @@
   --duration-fast: 0.18s;
   --duration: 0.3s;
 }
+
+/* ------------------------------------------------------------------
+   Colour families (Bethany, 1 Dec 2026). Each page wears the family of
+   the part it belongs to; the homepage and About wear all four.
+   Purple = knowledge + evidence · Yellow = art · Pink = personal essays ·
+   Blue = personal reflection. Set on <body> via BaseLayout `family`.
+   --t1…--t4: block tones, strongest to lightest. --accent: text-safe accent.
+   ------------------------------------------------------------------ */
+:root {
+  --purple-light: #C9BFF0;
+  --yellow-deep: #7A6400; --yellow-light: #FFF6A8; --yellow-tint: #FFFBDD;
+  --pink-deep: #8E2F86; --pink-tint: #FCEEFB;
+  --blue-deep: #1B3F6B; --blue-light: #A9C8EA; --blue-tint: #E6F0FA;
+
+  /* all four (homepage, About) */
+  --t1-bg: var(--purple-deep); --t1-fg: var(--white); --t1-label: var(--yellow);
+  --t2-bg: var(--pink); --t2-fg: var(--ink);
+  --t3-bg: var(--yellow); --t3-fg: var(--ink);
+  --t4-bg: var(--paper); --t4-fg: var(--ink);
+  --accent: var(--purple); --accent-tint: var(--purple-tint);
+}
+.family-purple {
+  --t1-bg: var(--purple-deep); --t1-fg: var(--white); --t1-label: var(--purple-light);
+  --t2-bg: var(--purple-light); --t2-fg: var(--ink);
+  --t3-bg: var(--purple-tint); --t3-fg: var(--ink);
+  --accent: var(--purple); --accent-tint: var(--purple-tint);
+}
+.family-yellow {
+  --t1-bg: var(--yellow); --t1-fg: var(--ink); --t1-label: var(--yellow-deep);
+  --t2-bg: var(--yellow-light); --t2-fg: var(--ink);
+  --t3-bg: var(--yellow-tint); --t3-fg: var(--ink);
+  --accent: var(--yellow-deep); --accent-tint: var(--yellow-tint);
+}
+.family-blue {
+  --t1-bg: var(--blue-deep); --t1-fg: var(--white); --t1-label: var(--blue-light);
+  --t2-bg: var(--blue-light); --t2-fg: var(--ink);
+  --t3-bg: var(--blue-tint); --t3-fg: var(--ink);
+  --accent: var(--blue); --accent-tint: var(--blue-tint);
+}
+.family-pink {
+  --t1-bg: var(--pink-deep); --t1-fg: var(--white); --t1-label: var(--pink);
+  --t2-bg: var(--pink); --t2-fg: var(--ink);
+  --t3-bg: var(--pink-tint); --t3-fg: var(--ink);
+  --accent: var(--pink-deep); --accent-tint: var(--pink-tint);
+}
+

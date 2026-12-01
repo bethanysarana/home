@@ -17,10 +17,10 @@ const { text, by, tone } = Astro.props;
   .inner blockquote { margin: 0; max-width: 22em; }
   .inner blockquote p { margin: 0; }
   figcaption { margin-top: var(--space-5); font-size: var(--text-small); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-  .tone-purple { background: var(--purple-deep); color: var(--white); }
-  .tone-purple figcaption { color: var(--yellow); }
-  .tone-pink { background: var(--pink); }
-  .tone-yellow { background: var(--yellow); }
+  .tone-purple { background: var(--t1-bg); color: var(--t1-fg); }
+  .tone-purple figcaption { color: var(--t1-label); }
+  .tone-pink { background: var(--t2-bg); color: var(--t2-fg); }
+  .tone-yellow { background: var(--t3-bg); color: var(--t3-fg); }
   .tone-paper { background: var(--white); border-block: 1px solid var(--rule); }
-  .tone-pink figcaption, .tone-yellow figcaption, .tone-paper figcaption { color: var(--purple); }
+  .tone-pink figcaption, .tone-yellow figcaption, .tone-paper figcaption { color: var(--accent); }
 </style>
