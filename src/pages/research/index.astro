@@ -66,6 +66,13 @@ const countries = DEMOGRAPHICS.find((c) => c.title === 'Country of origin')!.row
 const AGE_TONES = ['purple', 'pink', 'yellow', 'blue', 'ink'];
 const CITED = ['Bowlby (1982)', 'Braun & Clarke (2006, 2019)', 'Cohen, Duncan and Thulemark (2015)', 'Communications in Humanities Research (2025)', 'Doğan (2023)', 'Dupuis and Thorns (1998)', 'Giddens (1991)', 'Mallett (2004)', 'Scannell and Gifford (2010)', 'Tedeschi & Calhoun'];
 const long = (s: string) => s.length > 520;
+// Examples on the back of the decision cards: chosen and checked by Bethany, 1 Dec 2026.
+const EXAMPLES = [
+  `“Both” wasn't treated as a category. The theme became the variation inside “both”: five different positions (${a('stories/no-single-answer/', 'No single answer')}).`,
+  'Lifestyle mobility (Cohen, Duncan and Thulemark, 2015) was brought in after coding, to interpret why this group described home as portable.',
+  `Explicit: a participant said “my home is my people”. Interpretative: Eduardo's “Named a place” is my reading of his whole conversation, shown with a dashed border in the ${a('project-gallery/', 'Project Gallery')}.`,
+  'Essentialist: I coded what people said as their account of home. Constructionist: because I shared emerging patterns in the debrief, later conversations may have echoed them, so I treated that as part of the context.',
+];
 ---
 <BaseLayout title="The Research" description="How the Let's Talk About “Home” conversations were gathered, analysed and should be read.">
   <header class="intro container container--wide">
@@ -211,13 +218,20 @@ const long = (s: string) => s.length > 520;
       <section id="analysis" aria-labelledby="h-analysis">
         <h2 id="h-analysis"><span class="n">{num('analysis')}</span>{t('analysis')}</h2>
         <div class="prose">{R.analysis.paras.map((p) => <p class={long(p) ? 'fold' : ''}>{p}</p>)}</div>
-        <aside class="note-box"><span class="eyebrow">A note on AI</span><p>{R.analysis.ai}</p></aside>
+        <aside class="note-box"><span class="eyebrow">A note on AI</span><p>{R.analysis.ai} <a href="#ai">More</a></p></aside>
         <p>{R.analysis.fields}</p>
         <p set:html={debrief} />
         <h3 class="sub">Analytical decisions</h3>
         <p>{R.analysis.decisionsLead}</p>
-        <ul class="decisions">
-          {R.analysis.decisions.map((d) => <li><h4>{d.q}</h4><p>{d.a}</p></li>)}
+        <ul class="decisions" data-flip>
+          {R.analysis.decisions.map((d, i) => (
+            <li>
+              <button type="button" aria-expanded="false">
+                <span class="dfront"><span class="dq">{d.q}</span><span class="da">{d.a}</span><span class="hint" aria-hidden="true">Tap for an example</span></span>
+                <span class="dback"><span class="eyebrow">Example</span><span class="da" set:html={EXAMPLES[i]} /></span>
+              </button>
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -226,14 +240,17 @@ const long = (s: string) => s.length > 520;
 
       <section id="position" aria-labelledby="h-position">
         <h2 id="h-position"><span class="n">{num('position')}</span>{t('position')}</h2>
-        <svg class="exchange" viewBox="0 0 520 170" role="img" aria-label="Information flowed both ways: I brought questions and a structured debrief sharing emerging patterns; participants brought stories and reflections.">
-          <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="currentColor" /></marker></defs>
-          <circle cx="70" cy="85" r="58" class="c-me" /><text x="70" y="91" text-anchor="middle" class="ct">me</text>
-          <circle cx="450" cy="85" r="58" class="c-them" /><text x="450" y="91" text-anchor="middle" class="ct">participants</text>
-          <path d="M135 62 C 220 30, 300 30, 385 62" class="arrow" marker-end="url(#arr)" />
-          <path d="M385 108 C 300 140, 220 140, 135 108" class="arrow" marker-end="url(#arr)" />
-          <text x="260" y="22" text-anchor="middle" class="lbl">questions · structured debrief: emerging patterns</text>
-          <text x="260" y="160" text-anchor="middle" class="lbl">stories · reflections</text>
+        <svg class="exchange" viewBox="0 0 560 210" role="img" aria-label="Me: questions and a structured debrief sharing emerging patterns, flowing to participants. Participants: stories and reflections, flowing back to me.">
+          <defs>
+            <marker id="arr-me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" class="f-me" /></marker>
+            <marker id="arr-them" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" class="f-them" /></marker>
+          </defs>
+          <circle cx="70" cy="105" r="58" class="f-me" /><text x="70" y="111" text-anchor="middle" class="ct ct-me">me</text>
+          <circle cx="490" cy="105" r="58" class="f-them" /><text x="490" y="111" text-anchor="middle" class="ct ct-them">participants</text>
+          <path d="M128 88 C 220 50, 340 50, 428 84" class="arrow s-me" marker-end="url(#arr-me)" />
+          <path d="M432 124 C 340 160, 220 160, 132 126" class="arrow s-them" marker-end="url(#arr-them)" />
+          <rect x="2" y="4" width="470" height="26" rx="13" class="f-me" /><text x="237" y="22" text-anchor="middle" class="lbl lbl-me">questions · structured debrief: emerging patterns</text>
+          <rect x="344" y="180" width="208" height="26" rx="13" class="f-them" /><text x="448" y="198" text-anchor="middle" class="lbl lbl-them">stories · reflections</text>
         </svg>
         <h3 class="sub">The dynamic</h3>
         <div class="prose"><p class={long(position[0]) ? 'fold' : ''}>{position[0]}</p></div>
@@ -269,6 +286,32 @@ const long = (s: string) => s.length > 520;
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M7 17 L17 7" /></svg><h3>Negative cases</h3><p set:html={negative} /></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4H4z M5 9v10h14V9 M10 13h4" /></svg><h3>A public record</h3><p set:html={record} /></li>
         </ul>
+        <div class="ai-detail" id="ai">
+          <h3>How I used AI</h3>
+          <p>{R.analysis.ai}</p>
+          <div class="ai-cols">
+            <div>
+              <h4 class="sub">What I asked it to do</h4>
+              <ul>
+                <li>Check I applied codes consistently across participants.</li>
+                <li>Look for cases that contradict a theme (negative cases).</li>
+                <li>Flag where a claim was bigger than its evidence (counts, “most”, “nearly everyone”).</li>
+                <li>Offer alternative readings of the same quote.</li>
+                <li>Not agree by default.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="sub">How it checked</h4>
+              <ul>
+                <li>Braun and Clarke's reflexive thematic analysis guidance</li>
+                <li>Adversarial review</li>
+                <li>Consistency audit</li>
+                <li>Alternative-interpretation testing</li>
+              </ul>
+            </div>
+          </div>
+          <p>Transcripts were pseudonymised before the AI saw them. I checked every quote against the transcript myself.</p>
+        </div>
       </section>
 
       <section id="ethics" aria-labelledby="h-ethics">
@@ -464,17 +507,26 @@ const long = (s: string) => s.length > 520;
   .chips { list-style: none; margin: 0 0 var(--space-5); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .chips li { padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--white); border: 1px solid var(--rule-strong); font-size: var(--text-caption); }
   .decisions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
-  .decisions li { padding: var(--space-5); background: var(--white); border-top: 4px solid var(--purple); border-radius: var(--radius-small); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-  .decisions h4 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-weight: 400; font-size: var(--text-lead); }
-  .decisions p { margin: 0; font-size: var(--text-small); }
+  .decisions button { all: unset; box-sizing: border-box; display: grid; width: 100%; height: 100%; cursor: pointer; }
+  .decisions button:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+  .dfront, .dback { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border-radius: var(--radius-small); backface-visibility: hidden; transition: transform 0.5s; }
+  .dfront { background: var(--white); border-top: 4px solid var(--purple); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .dback { background: var(--purple-tint); border-top: 4px solid var(--purple); transform: rotateY(180deg); }
+  .dq { font-family: var(--font-display); font-size: var(--text-lead); }
+  .da { font-size: var(--text-small); }
+  .dfront .hint { margin-top: auto; color: var(--purple); }
+  .decisions button[aria-expanded='true'] .dfront { transform: rotateY(180deg); }
+  .decisions button[aria-expanded='true'] .dback { transform: rotateY(360deg); }
+  @media (prefers-reduced-motion: reduce) { .dfront, .dback { transition: none; } }
 
   /* 07 position */
   .exchange { width: 100%; max-width: 34rem; height: auto; margin: var(--space-3) auto var(--space-4); display: block; color: var(--purple); }
-  .c-me { fill: var(--blue); } .c-them { fill: var(--pink); }
-  .ct { font: 600 16px var(--font-body); fill: var(--white); }
-  .c-them + .ct { fill: var(--ink); }
-  .arrow { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
-  .lbl { font: 13px var(--font-body); fill: var(--ink); }
+  .f-me { fill: var(--blue); } .f-them { fill: var(--pink); }
+  .s-me { stroke: var(--blue); } .s-them { stroke: var(--pink); }
+  .ct { font: 600 16px var(--font-body); }
+  .ct-me, .lbl-me { fill: var(--white); } .ct-them, .lbl-them { fill: var(--ink); }
+  .arrow { fill: none; stroke-width: 3; stroke-dasharray: 3 7; stroke-linecap: round; }
+  .lbl { font: 600 13px var(--font-body); letter-spacing: 0; }
   .phase2 { margin: var(--space-5) 0; padding: var(--space-5); border: 1.5px dashed var(--purple); border-radius: var(--radius-medium); }
   .phase2 p { margin: var(--space-2) 0 0; }
   .paths { list-style: none; margin: var(--space-5) 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
@@ -500,6 +552,15 @@ const long = (s: string) => s.length > 520;
   .ttiles h3 { margin: var(--space-3) 0 var(--space-2); font-size: var(--text-lead); }
   .ttiles p { margin: 0; font-size: var(--text-small); }
 
+  .ai-detail { margin-top: var(--space-5); padding: var(--space-6); background: var(--purple-tint); border-radius: var(--radius-medium); scroll-margin-top: 6rem; }
+  .ai-detail h3 { margin: 0 0 var(--space-3); font-size: var(--text-h3); }
+  .ai-detail p { margin: 0 0 var(--space-4); }
+  .ai-detail p:last-child { margin: var(--space-4) 0 0; }
+  .ai-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  .ai-cols .sub { margin-top: 0; }
+  .ai-cols ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-1); font-size: var(--text-small); }
+  .note-box a { font-weight: 600; }
+
   /* 10 ethics */
   .timeline { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
   .timeline::before { content: ''; position: absolute; top: 0.55rem; left: 0.5rem; right: 0.5rem; border-top: 2px dotted var(--purple); }
@@ -520,7 +581,7 @@ const long = (s: string) => s.length > 520;
   }
   @media (max-width: 767px) {
     .toc { grid-template-columns: 1fr; }
-    .split, .conv, .charts, .decisions, .ts-grid { grid-template-columns: 1fr; }
+    .split, .conv, .charts, .decisions, .ts-grid, .ai-cols { grid-template-columns: 1fr; }
     .tiles, .groups, .stats, .qcards, .paths, .ttiles, .timeline { grid-template-columns: 1fr; }
     .stats { grid-template-columns: repeat(3, 1fr); }
     .sketch { max-width: 16rem; }
