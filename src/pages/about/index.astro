@@ -1,10 +1,13 @@
 ---
 // About (specification §10). Text: Bethany, 1 Dec 2026, exactly as given
 // (one missing word added at her approval: "to do both at once").
+// Identity section shown as interlocking pieces (IdentityPuzzle.astro); the writing-and-art
+// paragraph moved beside the career paragraphs at her instruction (1 Dec 2026).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import A from '../../data/about.json';
 import { SITE } from '../../data/site';
 import { href } from '../../data/navigation';
+import IdentityPuzzle from '../../components/about/IdentityPuzzle.astro';
 const STRANDS = [
   { title: 'Research',
     text: ['Qualitative research into home, belonging, identity and movement. Twenty-six in-depth conversations, reflexive thematic analysis, qualitative interpretation and an integrated research report.'],
@@ -30,13 +33,20 @@ const STRANDS = [
     </figure>
   </header>
 
-  <section class="container container--wide grid-12 bg" aria-labelledby="me-h">
-    <div class="side"><h2 id="me-h">Scientist · Storyteller · Artist · Explorer</h2></div>
-    <div class="main">
-      <p class="lead">My inner scientist, storyteller and artist are three expressions of one identity. My inner scientist looks for patterns and challenges interpretations. My inner storyteller finds human meaning and narrative. My inner artist explores how those meanings can be expressed beyond words.</p>
-      <p>I am a Doctor of Applied Health Research, a UCL-trained researcher (PhD completed in 2024) and a trained data scientist. This 12-year career focused on bridging clinical data and lived patient experience in the context of UK cancer services.</p>
-      <p>My work always involved looking beyond the obvious answer: finding patterns in complex information, questioning established interpretations, and understanding the human experiences behind the data.</p>
-      <p>I am now exploring what happens when I bring that same analytical rigour to the architecture of everyday life.</p>
+  <section class="container container--wide bg identity" aria-labelledby="me-h">
+    <h2 id="me-h">Scientist · Storyteller · Artist · Explorer</h2>
+    <p class="lead opener">My inner scientist, storyteller and artist are three expressions of one identity.</p>
+    <div class="id-grid">
+      <IdentityPuzzle />
+      <div class="notes">
+        <div class="note scientist-note">
+          <p>I am a Doctor of Applied Health Research, a UCL-trained researcher (PhD completed in 2024) and a trained data scientist. This 12-year career focused on bridging clinical data and lived patient experience in the context of UK cancer services.</p>
+          <p>My work always involved looking beyond the obvious answer: finding patterns in complex information, questioning established interpretations, and understanding the human experiences behind the data.</p>
+        </div>
+        <div class="note story-art-note">
+          <p>Writing and visual art are longstanding practices that nomadic life allowed me to practice as part of everyday life (not squeezed in between working a 9-5!)</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -47,7 +57,6 @@ const STRANDS = [
       <p>I started living and working nomadically at the beginning of 2024. By the time I joined Wonderland in 2026 (a mobile volunteer community on the Philippine island of Siquijor) I was seriously contemplating my relationship with people and places in a way that made me question how I did (or didn’t) belong anywhere.</p>
       <p>I wanted to explore the construct of “home” through informal conversations with volunteers and fellow travellers. The community brought together people from diverse cultural and geographic backgrounds who were temporarily sharing space and experiences.</p>
       <p>So I began an exploration of other people's relationships with home while examining my own. The research and the self-inquiry are not separate tracks. I designed the method to do both at once.</p>
-      <p>Writing and visual art are longstanding practices that nomadic life allowed me to practice as part of everyday life (not squeezed in between working a 9-5!)</p>
     </div>
   </section>
 
@@ -97,6 +106,15 @@ const STRANDS = [
   .side h2 { margin: 0; font-size: var(--text-h3); }
   .main { grid-column: 6 / -1; max-width: 42rem; }
   .main p { margin: 0 0 var(--space-5); }
+  .identity h2 { margin: 0 0 var(--space-4); font-size: var(--text-h3); }
+  .opener { margin: 0 0 var(--space-7); max-width: 40rem; }
+  .id-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
+  .notes { display: grid; gap: var(--space-6); }
+  .note { padding-left: var(--space-5); border-left: 4px solid var(--purple); }
+  .note p { margin: 0 0 var(--space-4); }
+  .note p:last-child { margin-bottom: 0; }
+  .story-art-note { border-image: linear-gradient(to bottom, var(--pink) 50%, var(--yellow) 50%) 1; }
+  @media (max-width: 1023px) { .id-grid { grid-template-columns: 1fr; gap: var(--space-7); } }
   .outputs { margin: 0 0 var(--space-5); padding-left: 1.4em; display: grid; gap: var(--space-2); }
   .strands { padding-block: var(--space-9); border-top: 1px solid var(--rule); }
   .strands h2 { margin: 0 0 var(--space-6); }

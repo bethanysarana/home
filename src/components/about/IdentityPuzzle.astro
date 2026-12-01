@@ -1,0 +1,74 @@
+---
+// About: "Scientist · Storyteller · Artist · Explorer" as four interlocking
+// pieces that assemble as they scroll into view (Bethany, 1 Dec 2026).
+// Text is Bethany's, unchanged. Computer: a 2×2 square. Phone: one column.
+// No movement for readers who ask for reduced motion, or without JavaScript.
+const PIECES = [
+  { id: 'scientist', name: 'Scientist', text: 'My inner scientist looks for patterns and challenges interpretations.' },
+  { id: 'artist', name: 'Artist', text: 'My inner artist explores how those meanings can be expressed beyond words.' },
+  { id: 'storyteller', name: 'Storyteller', text: 'My inner storyteller finds human meaning and narrative.' },
+  { id: 'explorer', name: 'Explorer', text: 'I am now exploring what happens when I bring that same analytical rigour to the architecture of everyday life.' },
+];
+// Which edges carry a tab. d- = computer square, m- = phone column.
+const KNOBS: Record<string, string[]> = {
+  scientist: ['d-right', 'd-down', 'm-down'],
+  artist: ['d-down', 'm-down'],
+  storyteller: ['d-right', 'm-down'],
+  explorer: [],
+};
+---
+<div class="ip" data-assemble>
+  <div class="square">
+    {PIECES.map((p, i) => (
+      <div class={`pc ${p.id}`} style={`--i:${i}`}>
+        <h3 class="name">{p.name}</h3>
+        <p>{p.text}</p>
+        {KNOBS[p.id].map((k) => (
+          <svg class={`knob ${k}`} viewBox="0 0 40 20" aria-hidden="true"><path d="M1 0 C-1 9 8 19 20 19 C32 19 41 9 39 0" /></svg>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-assemble]').forEach((el) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    el.classList.add('armed');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); } });
+    }, { threshold: 0.1 });
+    io.observe(el);
+  });
+</script>
+
+<style>
+  .square { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: 'sci art' 'sto exp'; gap: 3px; aspect-ratio: 1; }
+  .pc { position: relative; display: flex; flex-direction: column; justify-content: center; gap: var(--space-3); padding: 12%; color: var(--ink); }
+  .pc .name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); line-height: 1.1; }
+  .pc p { margin: 0; font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.1rem); line-height: 1.45; }
+  .scientist { grid-area: sci; background: var(--purple); color: var(--white); z-index: 4; --c: var(--purple); --dx: -28px; --dy: -28px; }
+  .artist { grid-area: art; background: var(--yellow); z-index: 3; --c: var(--yellow); --dx: 28px; --dy: -28px; }
+  .storyteller { grid-area: sto; background: var(--pink); z-index: 2; --c: var(--pink); --dx: -28px; --dy: 28px; }
+  .explorer { grid-area: exp; background: var(--blue); color: var(--white); z-index: 1; --c: var(--blue); --dx: 28px; --dy: 28px; }
+
+  .knob { position: absolute; width: 2.6rem; height: 1.3rem; overflow: visible; transform-origin: 50% 0; }
+  .knob path { fill: var(--c); stroke: var(--paper); stroke-width: 2; }
+  .knob.m-down { display: none; }
+  .d-right { left: calc(100% + 1.5px - 1.3rem); top: 50%; transform: rotate(-90deg); }
+  .d-down, .m-down { left: calc(50% - 1.3rem); top: calc(100% + 1.5px); }
+
+  .armed .pc { opacity: 0; transform: translate(var(--dx), var(--dy)); transition: transform 0.7s cubic-bezier(.2,.7,.2,1), opacity 0.5s ease; transition-delay: calc(var(--i) * 160ms); }
+  .armed.in .pc { opacity: 1; transform: none; }
+
+  @media (max-width: 767px) {
+    .square { grid-template-columns: 1fr; grid-template-areas: 'sci' 'sto' 'art' 'exp'; aspect-ratio: auto; }
+    .pc { padding: var(--space-6) var(--space-5) var(--space-7); }
+    .scientist { z-index: 4; --dx: -32px; --dy: 0px; }
+    .storyteller { z-index: 3; --dx: 32px; --dy: 0px; }
+    .artist { z-index: 2; --dx: -32px; --dy: 0px; }
+    .explorer { z-index: 1; --dx: 32px; --dy: 0px; }
+    .knob.d-right, .knob.d-down { display: none; }
+    .knob.m-down { display: block; }
+  }
+</style>
