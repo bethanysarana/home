@@ -17,7 +17,7 @@ const STRANDS = [
     links: [['Project Gallery', 'project-gallery/']] },
   { title: 'Personal experiment',
     text: ['Exploring what becomes possible when scientist, storyteller and artist are not compartmentalised, while living a nomadic life.',
-           'Follow as I experiment with applying analytical rigour to the architecture of everyday life, exploring how we build identity and belonging when we leave traditional, fixed structures behind.'],
+           'How do we build identity and belonging when we leave traditional, fixed structures behind?'],
     links: [['Fieldnotes', 'fieldnotes/']] },
 ];
 ---
@@ -48,12 +48,12 @@ const STRANDS = [
         </div>
       </div>
     </div>
+    <p class="lead closer">I am now exploring what happens when I bring that same analytical rigour to the architecture of everyday life.</p>
   </section>
 
   <section class="container container--wide grid-12 bg" aria-labelledby="origin-h">
     <div class="side"><h2 id="origin-h">Where it began</h2></div>
     <div class="main">
-      <p>The project began with my own experience of dismantling conventional structures of career, location and routine.</p>
       <p>I started living and working nomadically at the beginning of 2024. By the time I joined Wonderland in 2026 (a mobile volunteer community on the Philippine island of Siquijor) I was seriously contemplating my relationship with people and places in a way that made me question how I did (or didn’t) belong anywhere.</p>
       <p>I wanted to explore the construct of “home” through informal conversations with volunteers and fellow travellers. The community brought together people from diverse cultural and geographic backgrounds who were temporarily sharing space and experiences.</p>
       <p>So I began an exploration of other people's relationships with home while examining my own. The research and the self-inquiry are not separate tracks. I designed the method to do both at once.</p>
@@ -107,7 +107,8 @@ const STRANDS = [
   .main { grid-column: 6 / -1; max-width: 42rem; }
   .main p { margin: 0 0 var(--space-5); }
   .identity h2 { margin: 0 0 var(--space-4); font-size: var(--text-h3); }
-  .opener { margin: 0 0 var(--space-7); max-width: 40rem; }
+  .opener { margin: 0 0 var(--space-7); max-width: none; font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.6rem); line-height: 1.25; }
+  .closer { margin: var(--space-7) 0 0; max-width: none; }
   .id-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
   .notes { display: grid; gap: var(--space-6); }
   .note { padding-left: var(--space-5); border-left: 4px solid var(--purple); }
