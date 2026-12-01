@@ -10,6 +10,7 @@ import { TOTAL_PARTICIPANTS } from '../../data/participants';
 import { href } from '../../data/navigation';
 import { ETHICS } from '../../data/ethics';
 import PuzzleSquare from '../../components/interactions/PuzzleSquare.astro';
+import { PIECES_INTRO, PIECES_TEXT, PIECES_CLOSE } from '../../data/pieces';
 
 const SECTIONS = [
   { id: 'origins', title: 'Project origins' },
@@ -81,11 +82,19 @@ import RegisterNote from '../../components/interactions/RegisterNote.astro';
       <!-- 02 The four pieces (Bethany, 1 Dec 2026); explanation pending her approval -->
       <section id="pieces" aria-labelledby="h-pieces">
         <h2 id="h-pieces"><span class="n">{num('pieces')}</span>{title('pieces')}</h2>
-        <PuzzleSquare size="small" />
-        <aside class="placeholder" aria-label="Placeholder">
-          <span class="eyebrow">To come</span>
-          <p>Placeholder: explanation of the four pieces to come.</p>
-        </aside>
+        <p>{PIECES_INTRO}</p>
+        <div class="pieces">
+          <PuzzleSquare size="small" />
+          <dl class="piece-list">
+            {PIECES_TEXT.map((x) => (
+              <div class={`piece ${x.name.toLowerCase()}`}>
+                <dt><strong>{x.name}</strong> <span class="ptag">({x.tag})</span></dt>
+                <dd>{x.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <p>{PIECES_CLOSE}</p>
       </section>
 
       <!-- 03 Who took part -->
@@ -382,6 +391,16 @@ import RegisterNote from '../../components/interactions/RegisterNote.astro';
   details .prose { padding-bottom: var(--space-5); }
 
   .ethics { display: grid; gap: 0; }
+  .pieces { display: grid; gap: var(--space-6); margin: var(--space-5) 0; }
+  .piece-list { margin: 0; display: grid; gap: var(--space-4); }
+  .piece { padding-left: var(--space-4); border-left: 4px solid; }
+  .piece dt { margin: 0 0 var(--space-1); }
+  .piece dd { margin: 0; }
+  .ptag { color: var(--text-muted); font-size: var(--text-small); }
+  .piece.scientist { border-color: var(--purple); }
+  .piece.artist { border-color: var(--yellow); }
+  .piece.storyteller { border-color: var(--pink); }
+  .piece.explorer { border-color: var(--blue); }
   .lead-claim { margin: 0 0 var(--space-5); font-family: var(--font-display); font-size: var(--text-lead); }
   .refs { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-1); }
 

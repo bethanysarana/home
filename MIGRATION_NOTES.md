@@ -253,5 +253,6 @@ Applied Bethany's decisions on Claude's DNA review, item by item:
 - Hero, stories introduction, card 02 ("Curiosity") and "Where will this go?" (Completed: The Project Gallery; Upcoming: Personal essays → Substack, Story artworks, second phase with the island's local community members): Bethany's wording, exactly.
 - "How the project works" (`HowItWorks.astro`, `PuzzleSquare.astro`): four interlocking pieces in a square. Scientist purple (Knowledge → The Stories, What Emerges, The Research), Artist yellow (Art: my interpretation → Project Gallery, Story artworks to come), Storyteller pink (Literature → personal essays), Explorer blue `#2E6DB4` (Personal reflection → personal essays, Fieldnotes). "More on this →" links to The Research → How the project works.
 - Register labels under page titles now take the piece colours (purple, yellow, blue).
-- **Pending Bethany:** the explanation of the four pieces on The Research (placeholder now; Claude drafts, Bethany approves). Fieldnotes to host her Substack essays as cards with an image and header (later).
+- The Research → How the project works: Bethany's four paragraphs (`src/data/pieces.ts`, typos corrected at her request); opening and closing lines are Claude's draft, kept because her edits left them unchanged.
+- **Pending Bethany:** Fieldnotes to host her Substack essays as cards with an image and header (later).
 - Wording added (for approval): "How the project works", "More on this", "Story artworks (to come)", "Literature" (piece label).
