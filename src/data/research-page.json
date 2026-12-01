@@ -1,0 +1,127 @@
+{
+ "origins": {
+  "quote": "Ideas of home and belonging shape how people understand themselves and the places they inhabit. For travellers, the meaning of home can shift depending on movement, community, culture, and lived experience.",
+  "paras": [
+   "While volunteering at Wonderland, I wanted to explore the construct of home through informal conversations with volunteers. Wonderland provided a rich environment for this exploration, as it brings together people from diverse cultural and geographic backgrounds who are temporarily sharing space and experiences.",
+   "The project sits at the intersection of narrative inquiry, qualitative research, and creative storytelling."
+  ],
+  "objectives": [
+   "Explore how different people understand and describe the idea of home.",
+   "Examine how experiences of travel, migration, and place shape feelings of belonging.",
+   "Create space for reflective conversations between people who might not normally articulate these experiences.",
+   "Collect stories, perspectives, and reflections that contribute to a narrative exploration of how people create meaning around home and place."
+  ],
+  "groups": {
+   "phase1": "Phase 1: Complete",
+   "travellers": [
+    "Portable versions of home.",
+    "Temporary routines.",
+    "Familiarity built through movement."
+   ],
+   "phase2": "Phase 2: Upcoming comparative enquiry",
+   "locals": [
+    "Rootedness",
+    "Continuity",
+    "Memory",
+    "Community"
+   ],
+   "between": [
+    "Volunteers",
+    "Seasonal residents,",
+    "People negotiating multiple versions of belonging."
+   ]
+  }
+ },
+ "pieces": {
+  "intro": "The project has four parts. They fit together, but each one is held to its own standard.",
+  "close": "I keep these four parts separate on purpose. No institution checks the line between them, so I do."
+ },
+ "who": {
+  "heading": "Demographics from all 25 travellers interviewed so far"
+ },
+ "conversation": {
+  "intro": [
+   "Conversations happened casually over coffee or in shared spaces.",
+   "They moved through memories, places, routines, and the different ways people experience home, carry belonging, and experience place across movement and change."
+  ],
+  "lead": "Some questions I kept coming back to:",
+  "questions": [
+   {
+    "label": "Exploration",
+    "q": "How much do you find vs create home?"
+   },
+   {
+    "label": "Evolution",
+    "q": "Has your idea of home changed over time?"
+   },
+   {
+    "label": "Perception",
+    "q": "Is \"home\" more of a feeling or a place to you?"
+   }
+  ],
+  "method": [
+   "Participation was voluntary.",
+   "It used informal, conversational qualitative methods. Prospective participants were invited to take part in relaxed conversations lasting approximately 30 minutes, which took place over coffee, during walks, or in shared spaces around Wonderland.",
+   "Conversations were immersive, and followed an autobiographical narrative structure that broadly encompassed the following concepts: personal definitions of home; experiences of belonging and displacement; how places begin to feel familiar or meaningful; how ideas of home change over time.",
+   "Conversation audio was recorded with consent. Insights and reflections were documented through notes to be analysed thematically."
+  ]
+ },
+ "sense": {
+  "intro": [
+   "There is a method to storytelling magic! I used thematic analysis to identify patterns across the conversations, moving from recordings and notes to shared themes and narratives.",
+   "The diagram below shows the process:",
+   "To find the deeper patterns in these travel and lifestyle experiences, conversation data went through a rigorous (but highly visual) thematic analysis.",
+   "I recorded each conversation, listened back for patterns, grouped similar ideas together, and slowly built shared themes across everyone I spoke to.",
+   "This doodle diagram illustrates my path from raw audio and rough notes to the final narratives and galleries emerging."
+  ]
+ },
+ "analysis": {
+  "paras": [
+   "Data analysis followed the principles of reflexive thematic analysis (Braun & Clarke, 2006, 2019), applied flexibly rather than as a fixed procedure. Familiarisation was achieved through repeated close reading of each transcript. Codes were generated inductively at the level of the individual conversation, then compared and clustered across participants into candidate themes, which were revised, merged, or dropped as later readings complicated them. This process is documented in full, with dates, in the project's own change log, kept specifically so the analysis could be audited rather than only trusted.",
+   "I read each transcript closely, generated codes within individual conversations, then compared and grouped them across participants to develop candidate themes. These were revised, merged or dropped as further readings complicated the picture.",
+   "Every interpretative judgement was left visible and attributable where a code reflected my holistic reading of a conversation rather than a participant's direct statement.",
+   "I documented the analytical progress in a dated change log."
+  ],
+  "ai": "I used an AI collaborator in place of a second human coder to sense check my emerging coding structure and theme development.",
+  "fields": "For each participant, I recorded narrative patterns, emotional tone, contradictions, interpretative reflections and notable quotes. As the analysis developed, I added fields for finding versus creating home, place versus feeling, negative cases, markers of settling and childhood home structure.",
+  "debrief": "Every conversation concluded with a structured debrief in which I shared emerging patterns from the project, offered as reciprocity for participants' openness. [insert hyperlink and title of section] discusses what both of these mean for how the findings should be read.",
+  "decisionsLead": "Drawing on Braun and Clarke's theory, I made the following analytical decision throughout the project",
+  "decisions": [
+   {
+    "q": "Defining a theme",
+    "a": "A theme was treated as a pattern capturing something significant about how participants construct home, rather than simply a category for organising quotes."
+   },
+   {
+    "q": "Inductive or theoretical",
+    "a": "Coding was inductive. Theoretical literature was brought in after coding to interpret findings grounded in the transcripts, rather than shape the coding in advance."
+   },
+   {
+    "q": "Explicit or interpretative",
+    "a": "I used both descriptive and interpretative codes. Interpretative codes are identified in the underlying data."
+   },
+   {
+    "q": "Essentialist or constructionist",
+    "a": "A broadly essentialist stance was taken for coding, while my influence on the conversations was considered from a constructionist perspective."
+   }
+  ]
+ },
+ "position": [
+  "This project does not separate me, the person asking what home means, from the person who has spent recent years dismantling my own fixed structures and building new ones, and that choice changes what kind of study this is. It is not a survey of attitudes toward home conducted by a detached observer. It is an inquiry into what becomes visible about home when I, the person doing the asking, am experimenting with its dissolution and reconstruction. Taking that seriously requires more than disclosing it: what participants told an embedded, travelling interviewer that they might have withheld from an outside academic, which accounts ran against my own expectations, and whether any specific conversation revised my thinking in a way that could be shown rather than only claimed, are all questions a second, deliberate pass through the transcripts would need to answer. That pass has not yet been done.",
+  "The setting carries a parallel weight, and this is where the project's own interpretive stance from Section 4.1 has a direct, practical consequence rather than remaining an abstract caveat. Every finding above was produced inside one specific environment: a mobile, international, volunteer-run community on Siquijor. A geographically settled population might anchor home more heavily in genealogy, property, and continuous residence. This project cannot currently test that comparison, since every participant belongs to the same broad category: people who chose a mobile life.",
+  "The concrete response to this is a planned second cohort: interviews with local, non-transient residents of Siquijor, using the same conversational method and the same coding scheme, specifically to test whether the relational, portable account of home reported here is a property of home itself or an artifact of who was asked. If local residents describe home in similarly relational terms, the finding strengthens considerably, since it would no longer depend on the sample already having disrupted a conventional relationship with place. If they describe it in more fixed, geographically and genealogically anchored terms, that difference becomes a finding in its own right, and a direct empirical answer to the question this section opened with, rather than a limitation the project simply lives with. This comparison has not yet been carried out. It is stated here as the planned next expansion of the project, not a hypothetical one.",
+  "Cohen, Duncan and Thulemark's (2015) concept of lifestyle mobility, the intention to move on rather than move back, describes the current sample precisely, and distinguishes participants from tourists, who intend to return, and from migrants, who intend to resettle. A population defined partly by already having chosen not to be fixed to one place is, close to by definition, more likely to describe home in portable, relational terms than a general population would. Read through the stance in Section 4.1, this is not a flaw to apologise for. It is the specific thing the project is designed to make visible, and the planned local-resident comparison is how that specificity gets tested rather than only asserted."
+ ],
+ "limits": {
+  "claim": "The project claims are grounded in the cohort it explored and are not presented as universal truths about how people experience home.",
+  "noteOnMe": [
+   "I wasn't a neutral outsider asking these questions. I lived in this community too. Every conversation ended with a debrief, where I shared a little of what I was noticing across the project. This was partly because people were genuinely curious what happens with what they've told me, and partly because it felt wrong to take without giving something back. That meant the person I was talking to wasn't just a source of data. By the end of each conversation, they knew a bit about the emerging picture too, and that was deliberate.",
+   "My own move from structured clinical research into this project is itself part of the story I'm telling. So read every \"pattern\" on this page as filtered through someone who was inside the thing she's describing, and who talked to her participants about it too. I wasn't observing from a clean, silent distance."
+  ],
+  "proximity": "This project's central strength is also its central limitation: proximity. My embeddedness within the community studied enabled a depth and openness of disclosure - evident throughout Section 3 - that would be difficult to achieve as an external interviewer, and sits within a legitimate methodological tradition of autoethnographic and insider research rather than being simply a deviation from a neutral standard. The same proximity means I was not a neutral instrument: every conversation concluded with a structured debrief in which emerging patterns were shared with the participant, a deliberate and consistent practice rather than an occasional lapse, but one that nonetheless means participants' own reflections and any patterns circulating informally within the community cannot be treated as fully independent of the research process itself."
+ },
+ "transparency": {
+  "audit": "I kept a change log of the coding framework and my analytic decisions during the analysis.",
+  "negative": "I report cases that resist the main reading rather than smoothing them over. When home is lost is one: for Eduardo, the question of finding or creating home no longer applied. It's never the room draws on negative-case coding across 17 of 26 conversations.",
+  "record": "This website is a versioned public archive so the project's evolution stays visible rather than being rewritten."
+ }
+}

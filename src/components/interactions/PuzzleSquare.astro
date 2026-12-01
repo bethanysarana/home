@@ -4,8 +4,9 @@
 // where that part of the project lives. Colours match the register labels
 // under page titles (RegisterNote.astro).
 import { href } from '../../data/navigation';
-interface Props { size?: 'large' | 'small' }
-const { size = 'large' } = Astro.props;
+// reveal: tapping a piece shows its text in a panel below (The Research), instead of links.
+interface Props { size?: 'large' | 'small'; reveal?: Record<string, string> }
+const { size = 'large', reveal } = Astro.props;
 const ESSAYS = 'https://substack.com/@bethanysarana';
 type L = { label: string; to?: string; external?: boolean };
 const PIECES: { id: string; name: string; tag: string; links: L[]; path: string }[] = [
@@ -23,6 +24,7 @@ const PIECES: { id: string; name: string; tag: string; links: L[]; path: string 
     path: 'M100 100 L138 100 C134 108 140 116 150 116 C160 116 166 108 162 100 L200 100 L200 200 L100 200 L100 162 C92 166 84 160 84 150 C84 140 92 134 100 138 Z' },
 ];
 ---
+<div class={`puzzle-wrap ${reveal ? 'is-reveal' : ''}`} data-puzzle>
 <div class={`puzzle puzzle--${size}`}>
   <svg class="shapes" viewBox="-2 -2 204 204" aria-hidden="true">
     {PIECES.map((p) => <path class={`shape ${p.id}`} d={p.path} />)}
@@ -30,21 +32,59 @@ const PIECES: { id: string; name: string; tag: string; links: L[]; path: string 
   <ul class="cells">
     {PIECES.map((p) => (
       <li class={`cell ${p.id}`}>
-        <h3 class="name">{p.name}</h3>
-        <p class="tag">{p.tag}</p>
-        <ul class="links">
-          {p.links.map((l) => (
-            <li>
-              {l.to ? (
-                <a href={l.external ? l.to : href(l.to)} {...(l.external ? { rel: 'noopener' } : {})}>{l.label} <span aria-hidden="true">→</span></a>
-              ) : <span class="soon">{l.label}</span>}
-            </li>
-          ))}
-        </ul>
+        {reveal ? (
+          <button type="button" class="reveal-btn" aria-expanded="false" aria-controls={`piece-${p.id}`} data-piece={p.id}>
+            <span class="name">{p.name}</span>
+            <span class="tag">{p.tag}</span>
+            <span class="tap" aria-hidden="true">+</span>
+          </button>
+        ) : (
+          <>
+            <h3 class="name">{p.name}</h3>
+            <p class="tag">{p.tag}</p>
+            <ul class="links">
+              {p.links.map((l) => (
+                <li>
+                  {l.to ? (
+                    <a href={l.external ? l.to : href(l.to)} {...(l.external ? { rel: 'noopener' } : {})}>{l.label} <span aria-hidden="true">→</span></a>
+                  ) : <span class="soon">{l.label}</span>}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </li>
     ))}
   </ul>
 </div>
+{reveal && (
+  <div class="reveal-panels">
+    {PIECES.map((p) => (
+      <div class={`reveal-panel ${p.id}`} id={`piece-${p.id}`} data-panel={p.id}>
+        <p class="rp-head"><strong>{p.name}</strong> ({p.tag})</p>
+        <p>{reveal[p.id]}</p>
+      </div>
+    ))}
+  </div>
+)}
+</div>
+
+{reveal && (
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-puzzle].is-reveal').forEach((root) => {
+      root.classList.add('js');
+      const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-piece]')];
+      const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+      const show = (id: string | null) => {
+        btns.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.piece === id)));
+        panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+        root.dataset.open = id ?? '';
+      };
+      btns.forEach((b) => b.addEventListener('click', () => show(b.getAttribute('aria-expanded') === 'true' ? null : b.dataset.piece!)));
+      show('scientist');
+    });
+  </script>
+)}
 
 <style>
   .puzzle { position: relative; width: 100%; max-width: 34rem; aspect-ratio: 1; margin-inline: auto; }
@@ -61,8 +101,8 @@ const PIECES: { id: string; name: string; tag: string; links: L[]; path: string 
   .cell.storyteller { padding: 14% 12% 9% 9%; }
   .cell.explorer { padding: 14% 9% 9% 14%; }
   .cell.scientist, .cell.explorer { color: var(--white); }
-  .name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.15rem, 0.9rem + 1.4vw, 1.9rem); line-height: 1.1; }
-  .tag { margin: 0.35em 0 0; font-size: clamp(0.6rem, 0.55rem + 0.25vw, 0.75rem); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+  .name { display: block; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.15rem, 0.9rem + 1.4vw, 1.9rem); line-height: 1.1; }
+  .tag { display: block; margin: 0.35em 0 0; font-size: clamp(0.6rem, 0.55rem + 0.25vw, 0.75rem); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
   .links { list-style: none; margin: auto 0 0; padding: 0; display: grid; gap: 0.2em; font-size: clamp(0.78rem, 0.7rem + 0.35vw, 0.95rem); }
   .links a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
   .links a:hover { border-bottom-width: 2px; }
@@ -75,4 +115,20 @@ const PIECES: { id: string; name: string; tag: string; links: L[]; path: string 
   .puzzle:has(.cell.storyteller:hover, .cell.storyteller:focus-within) .shape.storyteller,
   .puzzle:has(.cell.explorer:hover, .cell.explorer:focus-within) .shape.explorer { transform: translateY(-1.5px) scale(1.015); }
   @media (prefers-reduced-motion: reduce) { .shape { transition: none; } .puzzle .shape { transform: none !important; } }
+  .reveal-btn { all: unset; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; cursor: pointer; }
+  .reveal-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .reveal-btn .tap { margin-top: auto; font-size: 1.4rem; line-height: 1; transition: transform 0.2s; }
+  .reveal-btn[aria-expanded='true'] .tap { transform: rotate(45deg); }
+  .is-reveal[data-open]:not([data-open='']) .shape { opacity: 0.55; }
+  .is-reveal[data-open='scientist'] .shape.scientist, .is-reveal[data-open='artist'] .shape.artist,
+  .is-reveal[data-open='storyteller'] .shape.storyteller, .is-reveal[data-open='explorer'] .shape.explorer { opacity: 1; }
+  .shape { transition: transform 0.2s ease, opacity 0.2s ease; }
+  .reveal-panels { margin-top: var(--space-5); display: grid; gap: var(--space-4); }
+  .reveal-panel { padding: var(--space-4) var(--space-5); border-left: 4px solid; background: var(--white); }
+  .reveal-panel p { margin: 0; }
+  .reveal-panel .rp-head { margin-bottom: var(--space-2); }
+  .reveal-panel.scientist { border-color: var(--purple); }
+  .reveal-panel.artist { border-color: var(--yellow); }
+  .reveal-panel.storyteller { border-color: var(--pink); }
+  .reveal-panel.explorer { border-color: var(--blue); }
 </style>
