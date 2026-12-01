@@ -1,25 +1,24 @@
 ---
-// About (specification §10). Restructured 30 Nov 2026 in line with the Project DNA;
-// whole page pending Bethany's rewrite. Wording drafted by Claude from the DNA (§1.1, §1.7)
-// is listed in MIGRATION_NOTES. Origin paragraph: Report 4 "Project background", unchanged.
+// About (specification §10). Text: Bethany, 1 Dec 2026, exactly as given
+// (one missing word added at her approval: "to do both at once").
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import A from '../../data/about.json';
 import { SITE } from '../../data/site';
 import { href } from '../../data/navigation';
-const FACTS = [
-  'Doctor of Applied Health Research', 'Trained data scientist', 'UCL PhD completed in 2024',
-  'Independent project without university host or grant dependency',
-];
 const STRANDS = [
-  { title: 'Qualitative research into home, belonging, identity and movement.',
+  { title: 'Research',
+    text: ['Qualitative research into home, belonging, identity and movement. Twenty-six in-depth conversations, reflexive thematic analysis, qualitative interpretation and an integrated research report.'],
     links: [['The Stories', 'stories/'], ['What Emerges', 'what-emerges/'], ['The Research', 'research/']] },
-  { title: 'Storytelling and art drawn from the conversations: essays, data art and the Project Gallery.',
+  { title: 'Storytelling and art',
+    text: ['Translating conversations and research into personal narratives, visual interpretations and creative work. Each conversation generated an individual visual fingerprint of home.'],
     links: [['Project Gallery', 'project-gallery/']] },
-  { title: 'A personal experiment in what becomes possible when scientist, storyteller and artist are not compartmentalised, while living a nomadic life.',
-    text: A.wpFollow, links: [['Fieldnotes', 'fieldnotes/']] },
+  { title: 'Personal experiment',
+    text: ['Exploring what becomes possible when scientist, storyteller and artist are not compartmentalised, while living a nomadic life.',
+           'Follow as I experiment with applying analytical rigour to the architecture of everyday life, exploring how we build identity and belonging when we leave traditional, fixed structures behind.'],
+    links: [['Fieldnotes', 'fieldnotes/']] },
 ];
 ---
-<BaseLayout title="About" description="Bethany Wickramasinghe and the three strands of the Let's Talk About “Home” project.">
+<BaseLayout title="About" description="Bethany Wickramasinghe: scientist, storyteller, artist and explorer behind Let's Talk About “Home”.">
   <header class="intro container container--wide grid-12">
     <div class="head">
       <h1>About</h1>
@@ -32,10 +31,12 @@ const STRANDS = [
   </header>
 
   <section class="container container--wide grid-12 bg" aria-labelledby="me-h">
-    <div class="side"><h2 id="me-h">Scientist, storyteller, artist</h2></div>
+    <div class="side"><h2 id="me-h">Scientist · Storyteller · Artist · Explorer</h2></div>
     <div class="main">
-      <p class="lead">My inner scientist, storyteller and artist are three expressions of one identity. My inner scientist looks for patterns and challenges interpretations; my inner storyteller finds human meaning and narrative; my inner artist explores how those meanings can be expressed beyond words. They share the same curiosity and work in dialogue.</p>
-      <ul class="facts">{FACTS.map((f) => <li>{f}</li>)}</ul>
+      <p class="lead">My inner scientist, storyteller and artist are three expressions of one identity. My inner scientist looks for patterns and challenges interpretations. My inner storyteller finds human meaning and narrative. My inner artist explores how those meanings can be expressed beyond words.</p>
+      <p>I am a Doctor of Applied Health Research, a UCL-trained researcher (PhD completed in 2024) and a trained data scientist. This 12-year career focused on bridging clinical data and lived patient experience in the context of UK cancer services.</p>
+      <p>My work always involved looking beyond the obvious answer: finding patterns in complex information, questioning established interpretations, and understanding the human experiences behind the data.</p>
+      <p>I am now exploring what happens when I bring that same analytical rigour to the architecture of everyday life.</p>
     </div>
   </section>
 
@@ -43,7 +44,10 @@ const STRANDS = [
     <div class="side"><h2 id="origin-h">Where it began</h2></div>
     <div class="main">
       <p>The project began with my own experience of dismantling conventional structures of career, location and routine.</p>
-      <p>{A.origin}</p>
+      <p>I started living and working nomadically at the beginning of 2024. By the time I joined Wonderland in 2026 (a mobile volunteer community on the Philippine island of Siquijor) I was seriously contemplating my relationship with people and places in a way that made me question how I did (or didn’t) belong anywhere.</p>
+      <p>I wanted to explore the construct of “home” through informal conversations with volunteers and fellow travellers. The community brought together people from diverse cultural and geographic backgrounds who were temporarily sharing space and experiences.</p>
+      <p>So I began an exploration of other people's relationships with home while examining my own. The research and the self-inquiry are not separate tracks. I designed the method to do both at once.</p>
+      <p>Writing and visual art are longstanding practices that nomadic life allowed me to practice as part of everyday life (not squeezed in between working a 9-5!)</p>
     </div>
   </section>
 
@@ -55,14 +59,27 @@ const STRANDS = [
           <article class={`strand s${i + 1}`}>
             <span class="n">{String(i + 1).padStart(2, '0')}</span>
             <h3>{s.title}</h3>
-            {s.text && <p>{s.text}</p>}
+            {s.text.map((t) => <p>{t}</p>)}
             <ul class="go">
               {s.links.map(([label, path]) => <li><a class="arrow-link" href={href(path)}>{label} <span aria-hidden="true">→</span></a></li>)}
             </ul>
           </article>
         ))}
       </div>
-      <p class="registers">The project produces three kinds of output, held to different standards: knowledge (the coded findings, with bounded claims), literature (essays, judged by craft) and art (aesthetic experimentation, not evidence).</p>
+    </div>
+  </section>
+
+  <section class="container container--wide grid-12 bg" aria-labelledby="ind-h">
+    <div class="side"><h2 id="ind-h">An independent practice</h2></div>
+    <div class="main">
+      <p>This is an independent project, developed without a university host or grant dependency. Its research, writing, artwork and digital archive are developed and maintained independently.</p>
+      <p>The project produces three kinds of output, held to different standards:</p>
+      <ol class="outputs">
+        <li>knowledge (the coded findings, with bounded claims),</li>
+        <li>literature (essays, judged by craft)</li>
+        <li>art (aesthetic experimentation, not evidence).</li>
+      </ol>
+      <p>I am interested in the spaces between disciplines, the questions that emerge when we look at familiar things differently, and the unexpected connections that become visible when we bring different ways of thinking together.</p>
     </div>
   </section>
 </BaseLayout>
@@ -80,8 +97,7 @@ const STRANDS = [
   .side h2 { margin: 0; font-size: var(--text-h3); }
   .main { grid-column: 6 / -1; max-width: 42rem; }
   .main p { margin: 0 0 var(--space-5); }
-  .facts { list-style: none; margin: var(--space-6) 0 0; padding: var(--space-5) 0 0; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .facts li { padding: 0.25rem 0.75rem; border: 1px solid var(--rule-strong); border-radius: 999px; font-size: var(--text-small); }
+  .outputs { margin: 0 0 var(--space-5); padding-left: 1.4em; display: grid; gap: var(--space-2); }
   .strands { padding-block: var(--space-9); border-top: 1px solid var(--rule); }
   .strands h2 { margin: 0 0 var(--space-6); }
   .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap); }
@@ -89,10 +105,9 @@ const STRANDS = [
   .strand.s2 { background: var(--yellow); border-color: transparent; }
   .strand.s3 { background: var(--pink); border-color: transparent; }
   .strand .n { font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--purple); }
-  .strand h3 { margin: var(--space-4) 0; font-size: var(--text-lead); line-height: 1.3; }
-  .strand p { margin: 0 0 var(--space-5); }
+  .strand h3 { margin: var(--space-4) 0 var(--space-3); font-size: var(--text-h3); line-height: 1.25; }
+  .strand p { margin: 0 0 var(--space-4); }
   .go { list-style: none; margin: auto 0 0; padding: var(--space-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
-  .registers { margin: var(--space-7) 0 0; max-width: 46rem; font-family: var(--font-display); font-size: var(--text-lead); line-height: 1.55; }
   @media (max-width: 1023px) {
     .head, .portrait, .side, .main { grid-column: 1 / -1; }
     .portrait { margin-top: var(--space-6); max-width: 24rem; }

@@ -256,3 +256,4 @@ Applied Bethany's decisions on Claude's DNA review, item by item:
 - The Research → How the project works: Bethany's four paragraphs (`src/data/pieces.ts`, typos corrected at her request); opening and closing lines are Claude's draft, kept because her edits left them unchanged.
 - **Pending Bethany:** Fieldnotes to host her Substack essays as cards with an image and header (later).
 - Wording added (for approval): "How the project works", "More on this", "Story artworks (to come)", "Literature" (piece label).
+- 1 Dec 2026: labels changed: Scientist "Knowledge + evidence" (puzzle, Research list, purple page label "Knowledge + evidence: bounded claims about 26 travellers at Wonderland."); Storyteller "Personal essays". About rewritten with Bethany's text (credential tags removed; "to do both at once" added with her approval; links site-relative).

@@ -9,13 +9,13 @@ const { size = 'large' } = Astro.props;
 const ESSAYS = 'https://substack.com/@bethanysarana';
 type L = { label: string; to?: string; external?: boolean };
 const PIECES: { id: string; name: string; tag: string; links: L[]; path: string }[] = [
-  { id: 'scientist', name: 'Scientist', tag: 'Knowledge',
+  { id: 'scientist', name: 'Scientist', tag: 'Knowledge + evidence',
     links: [{ label: 'The Stories', to: 'stories/' }, { label: 'What Emerges', to: 'what-emerges/' }, { label: 'The Research', to: 'research/' }],
     path: 'M0 0 L100 0 L100 38 C108 34 116 40 116 50 C116 60 108 66 100 62 L100 100 L62 100 C66 92 60 84 50 84 C40 84 34 92 38 100 L0 100 Z' },
   { id: 'artist', name: 'Artist', tag: 'Art: my interpretation',
     links: [{ label: 'Project Gallery', to: 'project-gallery/' }, { label: 'Story artworks (to come)' }],
     path: 'M100 0 L200 0 L200 100 L162 100 C166 108 160 116 150 116 C140 116 134 108 138 100 L100 100 L100 62 C108 66 116 60 116 50 C116 40 108 34 100 38 Z' },
-  { id: 'storyteller', name: 'Storyteller', tag: 'Literature',
+  { id: 'storyteller', name: 'Storyteller', tag: 'Personal essays',
     links: [{ label: 'Personal essays', to: ESSAYS, external: true }],
     path: 'M0 100 L38 100 C34 92 40 84 50 84 C60 84 66 92 62 100 L100 100 L100 138 C92 134 84 140 84 150 C84 160 92 166 100 162 L100 200 L0 200 Z' },
   { id: 'explorer', name: 'Explorer', tag: 'Personal reflection',
