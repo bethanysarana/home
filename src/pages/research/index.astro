@@ -61,7 +61,6 @@ const negative = linkify(R.transparency.negative, [['When home is lost', a('stor
 const record = linkify(R.transparency.record, [['versioned public archive', '<a href="https://github.com/bethanysarana/home/commits/main">versioned public archive</a>']]);
 const reveal = Object.fromEntries(PIECES_TEXT.map((p) => [p.name.toLowerCase(), p.text]));
 const STEPS = OLD.process.steps;
-const FIELDS = ['narrative patterns', 'emotional tone', 'contradictions', 'interpretative reflections', 'notable quotes', 'finding versus creating home', 'place versus feeling', 'negative cases', 'markers of settling', 'childhood home structure'];
 const ages = DEMOGRAPHICS.find((c) => c.title === 'Age')!.rows;
 const countries = DEMOGRAPHICS.find((c) => c.title === 'Country of origin')!.rows.length;
 const AGE_TONES = ['purple', 'pink', 'yellow', 'blue', 'ink'];
@@ -214,7 +213,6 @@ const long = (s: string) => s.length > 520;
         <div class="prose">{R.analysis.paras.map((p) => <p class={long(p) ? 'fold' : ''}>{p}</p>)}</div>
         <aside class="note-box"><span class="eyebrow">A note on AI</span><p>{R.analysis.ai}</p></aside>
         <p>{R.analysis.fields}</p>
-        <ul class="chips">{FIELDS.map((f) => <li>{f}</li>)}</ul>
         <p set:html={debrief} />
         <h3 class="sub">Analytical decisions</h3>
         <p>{R.analysis.decisionsLead}</p>
