@@ -288,3 +288,7 @@ Applied Bethany's decisions on Claude's DNA review, item by item:
 - 2 Dec 2026 (later): Transparency and review: the Audit trail card opens ("See how my analysis changed +") to show the 12 steps one at a time inside the card (← / →, dots, swipe on phones); the long list was removed. "How I used AI": "(Claude Sonnet 4.6, April 2026)" (Claude's research: Sonnet 4.6 was the free plan's default model from 17 Feb to 30 Jun 2026), Bethany's closing lines, and the critique table inside the purple box behind "Show the critiques and my responses +", headed "AI critique" / "My response". Section 06's "A note on AI" unchanged.
 - 2 Dec 2026 (later): Research → "The setting": Bethany's two sentences (link to What Emerges); Phase 2 box with her text and two hypotheses ("doesn not" → "does not", "Hypothese" → "Hypothesis"); new subheading "Why does this matter?" with the three path boxes and her two paragraphs on lifestyle mobility (replacing the report paragraph).
 - 2 Dec 2026 (later): audit trail now 11 steps: "A misattribution corrected" removed; "A correction to the AI" simplified to the debrief correction only (Bethany).
+
+## 2 Dec 2026: gallery artworks replaced
+- 25 artworks replaced with Bella's new text-free versions (same filenames, so URLs unchanged). Bella's artwork added. Michel still pending.
+- Image frames changed from square to 4:3 (gallery cards, homepage archive strip) to fit the new landscape artworks.
