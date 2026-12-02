@@ -259,14 +259,21 @@ const EXAMPLES = [
           <p>{R.dynamic.tuned}</p>
         </div>
         <h3 class="sub">The setting</h3>
-        <div class="prose"><p class={long(position[1]) ? 'fold' : ''} set:html={position[1]} /></div>
-        <aside class="phase2"><span class="eyebrow">Phase 2 · planned</span><p class={long(position[2]) ? 'fold' : ''}>{position[2]}</p></aside>
+        <div class="prose"><p set:html={linkify(R.setting.text, [['Every finding above', a('what-emerges/', 'Every finding above')]])} /></div>
+        <aside class="phase2">
+          <span class="eyebrow">Phase 2 · planned</span>
+          <p>{R.setting.phase2[0]}</p>
+          <p class="hyp"><strong>{R.setting.phase2[1].split(':')[0]}:</strong>{R.setting.phase2[1].slice(R.setting.phase2[1].indexOf(':') + 1)}</p>
+          <p class="hyp"><strong>{R.setting.phase2[2].split(':')[0]}:</strong>{R.setting.phase2[2].slice(R.setting.phase2[2].indexOf(':') + 1)}</p>
+          <p>{R.setting.phase2[3]}</p>
+        </aside>
+        <h3 class="sub">{R.setting.whyHeading}</h3>
         <ul class="paths" aria-label="Three kinds of movement">
           <li><span>tourists</span><span class="ar" aria-hidden="true">→</span><span>return</span></li>
           <li><span>migrants</span><span class="ar" aria-hidden="true">→</span><span>resettle</span></li>
           <li class="ours"><span>these travellers</span><span class="ar" aria-hidden="true">→</span><span>move on</span></li>
         </ul>
-        <div class="prose"><p class={long(position[3]) ? 'fold' : ''} set:html={position[3]} /></div>
+        <div class="prose">{R.setting.why.map((p) => <p>{p}</p>)}</div>
       </section>
 
       <section id="limitations" aria-labelledby="h-limits">
@@ -592,6 +599,7 @@ const EXAMPLES = [
   .lbl { font: 600 13px var(--font-body); letter-spacing: 0; }
   .phase2 { margin: var(--space-5) 0; padding: var(--space-5); border: 1.5px dashed var(--purple); border-radius: var(--radius-medium); }
   .phase2 p { margin: var(--space-2) 0 0; }
+  .phase2 .hyp { padding-left: var(--space-4); border-left: 3px solid var(--purple-light); }
   .paths { list-style: none; margin: var(--space-5) 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
   .paths li { display: flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-4) var(--space-3); border: 1px solid var(--rule-strong); border-radius: var(--radius-small); font-size: var(--text-small); text-align: center; }
   .paths .ar { color: var(--purple); font-size: 1.2rem; }
