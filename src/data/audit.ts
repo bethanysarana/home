@@ -9,10 +9,9 @@ export const AUDIT: { phase: string; text: string }[] = [
   { phase: 'The columns hold', text: 'New transcripts kept fitting the four columns without needing more. I checked this each time rather than assuming it.' },
   { phase: 'The website forces a choice', text: 'Building the interactive gallery meant coding every word answer into a clear category for the first time.' },
   { phase: 'A new column, defended', text: 'A recurring pattern in childhood homes earned a sixth column, "childhood home structure". Other candidate patterns from the same batch did not meet the bar.' },
-  { phase: 'A misattribution corrected', text: "A line I said in an interview was first recorded as the participant's words. Correcting it changed a whole theme: it became evidence that I shared emerging patterns during conversations." },
   { phase: 'Interpretation made visible', text: 'Eduardo was not asked the place-or-feeling question directly. I coded him "place" from my reading of the whole conversation, and marked it with a dashed border and "my read" in the Project Gallery.' },
   { phase: 'The critical turn', text: 'I asked Claude for a critical review of the whole project, through a scientific and a literary lens. It produced coverage figures, named the selection effect in the sample, and flagged bias in how quotes were chosen.' },
-  { phase: 'My corrections to the AI', text: 'I corrected two things Claude had inferred wrongly: the pattern-sharing was a structured debrief every participant received, and an early "three levels of home" idea was never an active framework. Both corrections were carried through everywhere.' },
+  { phase: 'A correction to the AI', text: 'Claude assumed I had shared patterns with participants only occasionally. I corrected this: every participant received the same structured debrief at the end of their conversation.' },
   { phase: 'The structure settles', text: 'The last two participants fitted the existing six columns and themes. This shows analytic sufficiency, not data saturation: in reflexive thematic analysis, themes are my constructions, not objects waiting to be found.' },
 ];
 
