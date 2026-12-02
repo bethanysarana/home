@@ -22,6 +22,8 @@ assert [c['title'] for c in cards] == ['Pause & Reflect', 'Connection', 'Researc
 # Card 3 replaced on Bethany's instruction (30 Nov 2026); WordPress: "Research Shift" / "Moving from science to creative human storytelling."
 cards[2] = {'title': 'Integrating three practices', 'text': 'Science, story and art in conversation.'}
 assert len(feedback) == 2
+# Bella's closing feedback, from Analysis_11.xlsx (Outputs → Feedback), added at Bethany's request (2 Dec 2026).
+feedback.append('“I think it came along at a really good time for me because I\'m leaving home... to go start a new home somewhere else - defining what home feels like and how I can search for that and create that in the next place I go... it makes me think of Wonderland too and how there was such a place where I could feel at home immediately, and that was very helpful... I know it\'s not gonna be that easy but it doesn\'t have to be so hard.”')
 json.dump({'lovingHeading': wp[i], 'cards': cards, 'feedbackHeading': wp[j], 'feedback': feedback},
           open(f'{outdir}/fieldnotes-wp.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 

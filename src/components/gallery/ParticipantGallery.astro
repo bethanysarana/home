@@ -108,7 +108,7 @@ const lenses = Object.entries(TIER2.lenses) as [keyof typeof TIER2.lenses, (type
       const r = applyFilters(codes, state);
       cards.forEach((card, i) => {
         card.hidden = !r.visible[i];
-        card.classList.toggle('provenance-inferred', state.lens === 'placefeeling' && card.dataset.placefeelingSource === 'inferred');
+        card.classList.toggle('provenance-inferred', (state.lens === 'placefeeling' && card.dataset.placefeelingSource === 'inferred') || (state.lens === 'findcreate' && card.dataset.findcreateSource === 'inferred'));
       });
       countEl.textContent = countText(r, state);
       press(root.querySelectorAll('[data-tier1]'), (b) => b.dataset.tier1 === state.tier1);

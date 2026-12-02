@@ -29,6 +29,8 @@ export interface Participant {
   placeFeeling: PlaceFeeling | null;
   /** True where the place/feeling code is the researcher's interpretive read. */
   placeFeelingIsInterpretation?: boolean;
+  /** True when find/create is Bethany's reading rather than a direct answer (dashed border). */
+  findCreateIsInterpretation?: boolean;
 
   /** Colour and shape as printed on the person's visual fingerprint. */
   colour?: string;
@@ -70,19 +72,19 @@ const rows: Row[] = [
   { id: 'noa', displayName: 'Noa', artwork: 'participants/noa.webp', finalWord: 'love', finalWordCategory: 'feeling', findCreate: 'both', placeFeeling: 'feeling' },
   { id: 'emma', displayName: 'Emma', artwork: 'participants/emma.webp', finalWord: 'Dance party', finalWordCategory: 'activity', findCreate: 'create', placeFeeling: 'feeling' },
   { id: 'eduardo', displayName: 'Eduardo', artwork: 'participants/eduardo.webp', finalWord: 'A beach in venezuela', finalWordCategory: 'place', findCreate: 'declines', placeFeeling: 'place', placeFeelingIsInterpretation: true },
-  { id: 'miri', displayName: 'Miri', artwork: 'participants/miri.webp', finalWord: 'Warmth', finalWordCategory: 'feeling', findCreate: null, placeFeeling: null },
-  { id: 'ellie', displayName: 'Ellie', artwork: 'participants/ellie.webp', finalWord: 'safety', finalWordCategory: 'feeling', findCreate: null, placeFeeling: null },
-  { id: 'cloe', displayName: 'Cloe', artwork: 'participants/cloe.webp', finalWord: 'safe place', finalWordCategory: 'feeling', findCreate: null, placeFeeling: null },
+  { id: 'miri', displayName: 'Miri', artwork: 'participants/miri.webp', finalWord: 'Warmth', finalWordCategory: 'feeling', findCreate: 'both', placeFeeling: 'feeling', placeFeelingIsInterpretation: true },
+  { id: 'ellie', displayName: 'Ellie', artwork: 'participants/ellie.webp', finalWord: 'safety', finalWordCategory: 'feeling', findCreate: 'find', findCreateIsInterpretation: true, placeFeeling: 'blended' },
+  { id: 'cloe', displayName: 'Cloe', artwork: 'participants/cloe.webp', finalWord: 'safe place', finalWordCategory: 'feeling', findCreate: null, placeFeeling: 'feeling' },
   { id: 'nora', displayName: 'Nora', artwork: 'participants/nora.webp', finalWord: 'effortless belonging', finalWordCategory: 'feeling', findCreate: null, placeFeeling: null },
   { id: 'laura', displayName: 'Laura', artwork: 'participants/laura.webp', finalWord: 'comfort', finalWordCategory: 'feeling', findCreate: null, placeFeeling: null },
   { id: 'keiron', displayName: 'Keiron', artwork: 'participants/keiron.webp', finalWord: 'freedom', finalWordCategory: 'feeling', findCreate: null, placeFeeling: null },
-  { id: 'sammy', displayName: 'Sammy', artwork: 'participants/sammy.webp', finalWord: 'peace', finalWordCategory: 'feeling', findCreate: null, placeFeeling: null },
+  { id: 'sammy', displayName: 'Sammy', artwork: 'participants/sammy.webp', finalWord: 'peace', finalWordCategory: 'feeling', findCreate: 'create', findCreateIsInterpretation: true, placeFeeling: 'feeling' },
   // Report 4 §3.3: "Bella offers the sample's most deliberately-worked version of 'both'".
-  { id: 'bella', displayName: 'Bella', artwork: null, finalWord: null, finalWordCategory: null, findCreate: 'both', placeFeeling: null, publicationStatus: 'pending', pendingNote: 'Not in the WordPress gallery: artwork, final word and word category needed.' },
+  { id: 'bella', displayName: 'Bella', artwork: null, finalWord: "Watching the sunset and feeling the presence of someone who's next to you (or not currently next to you)", finalWordCategory: 'relational', findCreate: 'both', placeFeeling: 'feeling', publicationStatus: 'pending', pendingNote: 'Artwork to come. Word, colour, shape and codes from Analysis_11.xlsx (2 Dec 2026).' },
 ];
 
 // Colour and shape, transcribed from the text printed on each fingerprint
-// image (spelling as printed). Not available for Michel or Bella.
+// image (spelling as printed). Not available for Michel.
 const ART: Record<string, Pick<Participant, 'colour' | 'shape' | 'artNote'>> = {
   guilia: { colour: 'Orange', shape: 'Paint splat', artNote: 'Volunteer, Portugal' },
   karolina: { colour: 'Bamboo brown', shape: 'Bamboo hut' },
@@ -108,6 +110,8 @@ const ART: Record<string, Pick<Participant, 'colour' | 'shape' | 'artNote'>> = {
   laura: { colour: 'Purple', shape: 'A terrarium' },
   keiron: { colour: 'Green', shape: 'A puzzle piece' },
   sammy: { colour: 'Blue', shape: 'A rubber ring' },
+  // Bella: no fingerprint image yet; colour and shape from Analysis_11.xlsx.
+  bella: { colour: 'Orange', shape: 'A bright orange lily that bloomed, from unknown wildflower seeds, in the unkempt lawn outside her university house on the day everyone moved out - already wilting by evening. A combination of nature and people; fragility.' },
 };
 
 export const PARTICIPANTS: Participant[] = rows.map((r) => ({

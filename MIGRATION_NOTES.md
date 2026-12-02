@@ -277,3 +277,11 @@ Applied Bethany's decisions on Claude's DNA review, item by item:
 - AI panel: "I used Claude (free plan) in April 2026." (Bethany).
 - 1 Dec 2026 (later): Research §06 first paragraph shortened (Bethany); §07 "The dynamic" replaced with Bethany's new text (three paragraphs, three bullets, essays link to Substack, "Stay tuned!"). Not applied, awaiting her yes: "your presence" → "my presence"; comma after "the person doing the asking".
 - 1 Dec 2026 (later): "The dynamic": "…and that choice defines the study."; "It is not a survey…" sentence removed (Bethany).
+
+## From Analysis_11.xlsx (2 Dec 2026)
+- Demographics now cover all 26 (Bella: female, USA, 20–24): 20–24 = 12, female 18, USA 2. Research heading "Demographics from all 26 travellers interviewed so far"; the "to come" dot removed.
+- Bella's card: word, colour, shape (from the spreadsheet; no fingerprint image yet), category relational, place vs feeling: feeling. Artwork still to come.
+- Codes added: Miri find/create both, place vs feeling feeling (my read); Ellie find/create find (my read), place vs feeling both; Cloe feeling; Sammy feeling, find/create create (my read); Bella feeling. New field `findCreateIsInterpretation` shows "my read" and the dashed border under the find/create lens.
+- Fieldnotes: Bella's closing feedback added as a third quote.
+- The Research → Transparency and review: "Audit trail: how my analysis changed" (12 phases) and "Critical review and my responses" (16 rows; the book-idea row left out), in `src/data/audit.ts`, written in Bethany's first person from the spreadsheet; AI panel notes the review was done by Claude. For Bethany's review.
+- Name: Keiron is correct (the spreadsheet's "Kieran" is wrong).

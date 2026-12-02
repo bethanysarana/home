@@ -10,6 +10,7 @@ import R from '../../data/research-page.json';
 import OLD from '../../data/research.json';
 import { DEMOGRAPHICS } from '../../data/demographics';
 import { ETHICS } from '../../data/ethics';
+import { AUDIT, REVIEW } from '../../data/audit';
 import { PIECES_TEXT } from '../../data/pieces';
 import { TOTAL_PARTICIPANTS } from '../../data/participants';
 import { href } from '../../data/navigation';
@@ -134,12 +135,10 @@ const EXAMPLES = [
         <figure class="dots-fig">
           <ul class="dots" aria-label="One dot per traveller, grouped by age">
             {ages.flatMap((g, gi) => Array.from({ length: g.value }, () => <li class={`dot age-${AGE_TONES[gi]}`} title={g.label}></li>))}
-            <li class="dot pending" title="Details to come"></li>
           </ul>
           <figcaption>
             <ul class="legend">
               {ages.map((g, gi) => <li><span class={`dot age-${AGE_TONES[gi]}`}></span>{g.label} ({g.value})</li>)}
-              <li><span class="dot pending"></span>26th traveller: details to come</li>
             </ul>
           </figcaption>
         </figure>
@@ -291,6 +290,12 @@ const EXAMPLES = [
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M7 17 L17 7" /></svg><h3>Negative cases</h3><p set:html={negative} /></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4H4z M5 9v10h14V9 M10 13h4" /></svg><h3>A public record</h3><p set:html={record} /></li>
         </ul>
+        <div class="audit" id="audit-trail">
+          <h3>Audit trail: how my analysis changed</h3>
+          <ol class="audit-route">
+            {AUDIT.map((a, i) => <li><span class="adot">{i + 1}</span><strong>{a.phase}</strong><span>{a.text}</span></li>)}
+          </ol>
+        </div>
         <div class="ai-detail" id="ai">
           <h3>How I used AI</h3>
           <p>{R.analysis.ai}</p>
@@ -316,6 +321,14 @@ const EXAMPLES = [
             </div>
           </div>
           <p>I used Claude (free plan) in April 2026. Transcripts were pseudonymised before the AI saw them. I checked every quote against the transcript myself.</p>
+          <p>I also asked Claude for an external critical review of the whole project. Its main points and my responses are below.</p>
+        </div>
+        <div class="review" id="critical-review">
+          <h3>Critical review and my responses</h3>
+          <table>
+            <thead><tr><th scope="col">Critique</th><th scope="col">My response</th></tr></thead>
+            <tbody>{REVIEW.map((r) => <tr><td data-label="Critique">{r.critique}</td><td data-label="My response">{r.response}</td></tr>)}</tbody>
+          </table>
         </div>
       </section>
 
@@ -568,6 +581,17 @@ const EXAMPLES = [
   .ai-cols ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-1); font-size: var(--text-small); }
   .note-box a { font-weight: 600; }
 
+  .audit, .review { margin-top: var(--space-6); scroll-margin-top: 6rem; }
+  .audit h3, .review h3 { margin: 0 0 var(--space-4); font-size: var(--text-h3); }
+  .audit-route { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px dotted var(--purple); display: grid; gap: var(--space-4); }
+  .audit-route li { position: relative; padding-left: var(--space-5); display: grid; gap: 0.15rem; font-size: var(--text-small); }
+  .audit-route strong { font-size: var(--text-body); }
+  .adot { position: absolute; left: calc(-1rem - 0.85rem); top: 0; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; background: var(--purple); color: var(--white); font-size: 0.75rem; font-weight: 600; }
+  .review table { width: 100%; border-collapse: collapse; font-size: var(--text-small); background: var(--white); }
+  .review th, .review td { padding: var(--space-3); text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  .review thead th { background: var(--purple-tint); font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase; }
+  .review td:first-child { width: 45%; color: var(--text-muted); }
+
   /* 10 ethics */
   .timeline { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
   .timeline::before { content: ''; position: absolute; top: 0.55rem; left: 0.5rem; right: 0.5rem; border-top: 2px dotted var(--purple); }
@@ -589,6 +613,12 @@ const EXAMPLES = [
   @media (max-width: 767px) {
     .toc { grid-template-columns: 1fr; }
     .split, .conv, .charts, .decisions, .ts-grid, .ai-cols { grid-template-columns: 1fr; }
+    .review thead { display: none; }
+    .review table, .review tbody, .review tr, .review td { display: block; width: auto; }
+    .review tr { padding: var(--space-3) 0; border-bottom: 1px solid var(--rule); }
+    .review td { border: 0; padding: var(--space-1) var(--space-3); }
+    .review td:first-child { width: auto; }
+    .review td::before { content: attr(data-label); display: block; font-size: var(--text-caption); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
     .tiles, .groups, .stats, .qcards, .paths, .ttiles, .timeline { grid-template-columns: 1fr; }
     .stats { grid-template-columns: repeat(3, 1fr); }
     .sketch { max-width: 16rem; }

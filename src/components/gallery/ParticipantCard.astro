@@ -20,7 +20,7 @@ const NOT_CODED = 'Not yet coded';
 const category = labelFor(TIER1.options, p.finalWordCategory);
 const codes = [
   { term: TIER1.heading, value: category },
-  { term: TIER2.lenses.findcreate.label, value: labelFor(TIER2.lenses.findcreate.options, p.findCreate) },
+  { term: TIER2.lenses.findcreate.label, value: labelFor(TIER2.lenses.findcreate.options, p.findCreate), interpretation: p.findCreateIsInterpretation },
   {
     term: TIER2.lenses.placefeeling.label,
     value: labelFor(TIER2.lenses.placefeeling.options, p.placeFeeling),
@@ -45,6 +45,7 @@ const pending = !p.artwork;
   data-findcreate={p.findCreate ?? ''}
   data-placefeeling={p.placeFeeling ?? ''}
   data-placefeeling-source={p.placeFeelingIsInterpretation ? 'inferred' : undefined}
+  data-findcreate-source={p.findCreateIsInterpretation ? 'inferred' : undefined}
 >
   <div class="card-inner" data-flipped="false">
     <div class="face front">
