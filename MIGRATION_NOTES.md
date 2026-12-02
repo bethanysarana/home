@@ -301,3 +301,4 @@ Applied Bethany's decisions on Claude's DNA review, item by item:
 - Wording for approval: every line marked [PLACEHOLDER] on the page.
 - To come: Ko-fi link, Cal.com booking link, shop link, contact method for gallery suggestions, prices.
 - 2 Dec: Ko-fi wired in. Hero button → https://ko-fi.com/bethanysarana ; fingerprint box button → Bethany's commission link.
+- 2 Dec: [PLACEHOLDER] markers removed from the Support page at Bethany's instruction; blank price lines removed (prices live on Ko-fi). Wording remains Claude's draft unless listed above.

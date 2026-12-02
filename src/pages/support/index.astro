@@ -1,6 +1,6 @@
 ---
 // Support (Bethany, 2 Dec 2026): Ko-fi, in footer and main menu, "Return a fingerprint",
-// shop later. ALL TEXT ON THIS PAGE IS A CLAUDE PLACEHOLDER DRAFT awaiting Bethany's own words.
+// shop later. Placeholder markers removed at Bethany's instruction (2 Dec 2026); wording is Claude's draft unless noted.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { href } from '../../data/navigation';
 
@@ -9,32 +9,32 @@ const KOFI: string | null = 'https://ko-fi.com/bethanysarana';
 const KOFI_COMMISSION = 'https://ko-fi.com/bethanysarana/commissions?commissionAlias=aa73706b16#buyShopCommissionModal';
 
 const FUND = [
-  { tone: 'yellow', piece: 'Artist', title: '[PLACEHOLDER: Original watercolour fingerprints]',
+  { tone: 'yellow', piece: 'Artist', title: 'Original watercolour fingerprints',
     text: 'I want to develop each digital fingerprint into an original watercolour.',
     art: ['participants/karolina.webp?v=2', 'participants/soph.webp?v=2', 'participants/sian.webp?v=2'] },
-  { tone: 'pink', piece: 'Storyteller', title: '[PLACEHOLDER: Essays and articles]',
-    text: '[PLACEHOLDER: Time to write and publish personal essays and longer articles from the project.]' },
-  { tone: 'yellow', piece: 'Artist', title: '[PLACEHOLDER: Story artworks]',
-    text: '[PLACEHOLDER: Large canvas paintings, one for each core story.]' },
-  { tone: 'all', piece: 'An idea', title: '[PLACEHOLDER: A gallery exhibition]',
-    text: '[PLACEHOLDER: Bringing the research, stories and paintings together in one room.]' },
+  { tone: 'pink', piece: 'Storyteller', title: 'Essays and articles',
+    text: 'Time to write and publish personal essays and longer articles from the project.' },
+  { tone: 'yellow', piece: 'Artist', title: 'Story artworks',
+    text: 'Large canvas paintings, one for each core story.' },
+  { tone: 'all', piece: 'An idea', title: 'A gallery exhibition',
+    text: 'Bringing the research, stories and paintings together in one room.' },
 ];
 ---
-<BaseLayout title="Support" description="[PLACEHOLDER: Support the Let's Talk About “Home” project.]">
+<BaseLayout title="Support" description="Support the Let's Talk About “Home” project.">
   <header class="hero container container--wide grid-12">
     <div class="hero-text">
-      <p class="eyebrow">[PLACEHOLDER: Support the project]</p>
-      <h1>[PLACEHOLDER: Help this project grow]</h1>
+      <p class="eyebrow">Support the project</p>
+      <h1>Help this project grow</h1>
       <p class="lead">This project has no institutional host or grant. It is self-funded. Your support pays for paint, canvas and time to write.</p>
       {KOFI
-        ? <a class="kofi" href={KOFI} rel="noopener">[PLACEHOLDER: Support me on Ko-fi]</a>
+        ? <a class="kofi" href={KOFI} rel="noopener">Support me on Ko-fi</a>
         : <span class="kofi is-off" aria-disabled="true">Ko-fi link to come</span>}
     </div>
     <div class="dots" aria-hidden="true"><span class="d purple"></span><span class="d yellow"></span><span class="d pink"></span><span class="d blue"></span></div>
   </header>
 
   <section class="container container--wide fund" aria-labelledby="fund-h">
-    <h2 id="fund-h">[PLACEHOLDER: What your support makes possible]</h2>
+    <h2 id="fund-h">What your support makes possible</h2>
     <ul class="cards">
       {FUND.map((f) => (
         <li class={`card tone-${f.tone}`}>
@@ -51,36 +51,36 @@ const FUND = [
 
   <section class="container container--wide return" aria-labelledby="return-h">
     <div class="return-box">
-      <h2 id="return-h">[PLACEHOLDER: Get your own fingerprint]</h2>
-      <p>[PLACEHOLDER: An online conversation with me about what home means to you. At the end, you choose a word, a colour and a shape. I paint your fingerprint as an original watercolour.]</p>
+      <h2 id="return-h">Get your own fingerprint</h2>
+      <p>An online conversation with me about what home means to you. At the end, you choose a word, a colour and a shape. I paint your fingerprint as an original watercolour.</p>
       <ol class="steps">
-        <li>[PLACEHOLDER: Choose digital or posted.]</li>
-        <li>[PLACEHOLDER: Book a time in your own time zone.]</li>
-        <li>[PLACEHOLDER: We talk online (about 45 minutes).]</li>
-        <li>[PLACEHOLDER: I paint your fingerprint.]</li>
+        <li>Choose digital or posted.</li>
+        <li>Book a time in your own time zone.</li>
+        <li>We talk online (about 45 minutes).</li>
+        <li>I paint your fingerprint.</li>
       </ol>
       <ul class="options">
-        <li><h3>[PLACEHOLDER: Digital]</h3><p class="price">£[PLACEHOLDER]</p><p>[PLACEHOLDER: A high-resolution scan of your original watercolour, sent by email.]</p></li>
-        <li><h3>[PLACEHOLDER: Posted]</h3><p class="price">£[PLACEHOLDER] + postage</p><p>[PLACEHOLDER: The original watercolour, posted to you, plus the digital scan.]</p></li>
+        <li><h3>Digital</h3><p>A high-resolution scan of your original watercolour, sent by email.</p></li>
+        <li><h3>Posted</h3><p>The original watercolour, posted to you, plus the digital scan.</p></li>
       </ul>
-      <p class="small">[PLACEHOLDER: These conversations are art commissions. They are not part of the research.]</p>
-      <a class="kofi kofi-book" href={KOFI_COMMISSION} rel="noopener">[PLACEHOLDER: Book your fingerprint on Ko-fi]</a>
+      <p class="small">These conversations are art commissions. They are not part of the research.</p>
+      <a class="kofi kofi-book" href={KOFI_COMMISSION} rel="noopener">Book your fingerprint on Ko-fi</a>
     </div>
   </section>
 
   <section class="container container--wide grid-12 bg" aria-labelledby="where-h">
-    <div class="side"><h2 id="where-h">[PLACEHOLDER: Where the money went]</h2></div>
+    <div class="side"><h2 id="where-h">Where the money went</h2></div>
     <div class="main">
-      <p class="empty">[PLACEHOLDER: Nothing yet. I will list every spend here, with dates.]</p>
+      <p class="empty">Nothing yet. I will list every spend here, with dates.</p>
     </div>
   </section>
 
   <section class="container container--wide grid-12 bg" aria-labelledby="free-h">
-    <div class="side"><h2 id="free-h">[PLACEHOLDER: Other ways to help]</h2></div>
+    <div class="side"><h2 id="free-h">Other ways to help</h2></div>
     <div class="main help">
-      <div class="help-col"><h3>[PLACEHOLDER: Subscribe]</h3><p><a href="https://substack.com/@bethanysarana" rel="noopener">[PLACEHOLDER: Read my essays on Substack.]</a></p></div>
-      <div class="help-col"><h3>[PLACEHOLDER: Shop]</h3><p>[PLACEHOLDER: Prints and cards from my wider work.] <span class="muted">(shop link to come)</span></p></div>
-      <div class="help-col"><h3>[PLACEHOLDER: Share]</h3><p><a href={href('stories/')}>[PLACEHOLDER: Share the stories with someone who would enjoy them.]</a></p><p>[PLACEHOLDER: Know a gallery or exhibition space? Tell me.] <span class="muted">(contact method to come)</span></p></div>
+      <div class="help-col"><h3>Subscribe</h3><p><a href="https://substack.com/@bethanysarana" rel="noopener">Read my essays on Substack.</a></p></div>
+      <div class="help-col"><h3>Shop</h3><p>Prints and cards from my wider work. <span class="muted">(shop link to come)</span></p></div>
+      <div class="help-col"><h3>Share</h3><p><a href={href('stories/')}>Share the stories with someone who would enjoy them.</a></p><p>Know a gallery or exhibition space? Tell me. <span class="muted">(contact method to come)</span></p></div>
     </div>
   </section>
 </BaseLayout>
