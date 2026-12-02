@@ -300,3 +300,4 @@ Applied Bethany's decisions on Claude's DNA review, item by item:
 - "Return a fingerprint" dropped (Claude's idea; rejected).
 - Wording for approval: every line marked [PLACEHOLDER] on the page.
 - To come: Ko-fi link, Cal.com booking link, shop link, contact method for gallery suggestions, prices.
+- 2 Dec: Ko-fi wired in. Hero button → https://ko-fi.com/bethanysarana ; fingerprint box button → Bethany's commission link.

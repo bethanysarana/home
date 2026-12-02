@@ -5,7 +5,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { href } from '../../data/navigation';
 
 /** Bethany's Ko-fi page. Set to the full https://ko-fi.com/... address once she has it. */
-const KOFI: string | null = null;
+const KOFI: string | null = 'https://ko-fi.com/bethanysarana';
+const KOFI_COMMISSION = 'https://ko-fi.com/bethanysarana/commissions?commissionAlias=aa73706b16#buyShopCommissionModal';
 
 const FUND = [
   { tone: 'yellow', piece: 'Artist', title: '[PLACEHOLDER: Original watercolour fingerprints]',
@@ -63,7 +64,7 @@ const FUND = [
         <li><h3>[PLACEHOLDER: Posted]</h3><p class="price">£[PLACEHOLDER] + postage</p><p>[PLACEHOLDER: The original watercolour, posted to you, plus the digital scan.]</p></li>
       </ul>
       <p class="small">[PLACEHOLDER: These conversations are art commissions. They are not part of the research.]</p>
-      <span class="kofi kofi-light is-off" aria-disabled="true">Booking link to come</span>
+      <a class="kofi kofi-book" href={KOFI_COMMISSION} rel="noopener">[PLACEHOLDER: Book your fingerprint on Ko-fi]</a>
     </div>
   </section>
 
@@ -127,6 +128,7 @@ const FUND = [
   .options p { font-size: var(--text-body); }
   .options .price { font-weight: 700; margin-bottom: var(--space-2); }
   .return-box .small { font-size: var(--text-small); opacity: 0.85; margin-bottom: var(--space-5); }
+  .kofi.kofi-book { background: var(--yellow); color: var(--ink); }
   .kofi.kofi-light { color: var(--white); border-color: rgba(255,255,255,0.5); }
   .help { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-6); }
   .help h3 { font-family: var(--font-display); font-size: var(--text-h3); margin: 0 0 var(--space-3); }
