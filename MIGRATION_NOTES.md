@@ -290,5 +290,5 @@ Applied Bethany's decisions on Claude's DNA review, item by item:
 - 2 Dec 2026 (later): audit trail now 11 steps: "A misattribution corrected" removed; "A correction to the AI" simplified to the debrief correction only (Bethany).
 
 ## 2 Dec 2026: gallery artworks replaced
-- 25 artworks replaced with Bella's new text-free versions (same filenames, so URLs unchanged). Bella's artwork added. Michel still pending.
+- 25 artworks replaced with the new text-free versions (same filenames, so URLs unchanged). Bella's artwork added. Michel still pending.
 - Image frames changed from square to 4:3 (gallery cards, homepage archive strip) to fit the new landscape artworks.
