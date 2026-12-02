@@ -292,3 +292,11 @@ Applied Bethany's decisions on Claude's DNA review, item by item:
 ## 2 Dec 2026: gallery artworks replaced
 - 25 artworks replaced with the new text-free versions (same filenames, so URLs unchanged). Bella's artwork added. Michel still pending.
 - Image frames changed from square to 4:3 (gallery cards, homepage archive strip) to fit the new landscape artworks.
+
+## 2 Dec 2026: Support page (draft, placeholders published at Bethany's instruction)
+- New page `support/`, in main menu (after About) and footer. Ko-fi chosen.
+- Bethany's text: intro "This project has no institutional host or grant. It is self-funded. Your support pays for paint, canvas and time to write." Card 1: "I want to develop each digital fingerprint into an original watercolour." ("placeholder" → "digital fingerprint" at her approval.)
+- "Get your own fingerprint": online conversations only, time-zone booking, original watercolour sent digitally or posted. Prices suggested: Digital £75, Posted £110 + postage at cost (not yet approved).
+- "Return a fingerprint" dropped (Claude's idea; rejected).
+- Wording for approval: every line marked [PLACEHOLDER] on the page.
+- To come: Ko-fi link, Cal.com booking link, shop link, contact method for gallery suggestions, prices.

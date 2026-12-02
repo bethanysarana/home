@@ -16,6 +16,7 @@ export const NAVIGATION: NavItem[] = [
   { label: 'Fieldnotes', path: 'fieldnotes/', ready: true },
   { label: 'The Research', path: 'research/', ready: true },
   { label: 'About', path: 'about/', ready: true },
+  { label: 'Support', path: 'support/', ready: true },
 ];
 
 export const liveNavigation = () => NAVIGATION.filter((item) => item.ready);

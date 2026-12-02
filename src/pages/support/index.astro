@@ -1,0 +1,142 @@
+---
+// Support (Bethany, 2 Dec 2026): Ko-fi, in footer and main menu, "Return a fingerprint",
+// shop later. ALL TEXT ON THIS PAGE IS A CLAUDE PLACEHOLDER DRAFT awaiting Bethany's own words.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { href } from '../../data/navigation';
+
+/** Bethany's Ko-fi page. Set to the full https://ko-fi.com/... address once she has it. */
+const KOFI: string | null = null;
+
+const FUND = [
+  { tone: 'yellow', piece: 'Artist', title: '[PLACEHOLDER: Original watercolour fingerprints]',
+    text: 'I want to develop each digital fingerprint into an original watercolour.',
+    art: ['participants/karolina.webp?v=2', 'participants/soph.webp?v=2', 'participants/sian.webp?v=2'] },
+  { tone: 'pink', piece: 'Storyteller', title: '[PLACEHOLDER: Essays and articles]',
+    text: '[PLACEHOLDER: Time to write and publish personal essays and longer articles from the project.]' },
+  { tone: 'yellow', piece: 'Artist', title: '[PLACEHOLDER: Story artworks]',
+    text: '[PLACEHOLDER: Large canvas paintings, one for each core story.]' },
+  { tone: 'all', piece: 'An idea', title: '[PLACEHOLDER: A gallery exhibition]',
+    text: '[PLACEHOLDER: Bringing the research, stories and paintings together in one room.]' },
+];
+---
+<BaseLayout title="Support" description="[PLACEHOLDER: Support the Let's Talk About “Home” project.]">
+  <header class="hero container container--wide grid-12">
+    <div class="hero-text">
+      <p class="eyebrow">[PLACEHOLDER: Support the project]</p>
+      <h1>[PLACEHOLDER: Help this project grow]</h1>
+      <p class="lead">This project has no institutional host or grant. It is self-funded. Your support pays for paint, canvas and time to write.</p>
+      {KOFI
+        ? <a class="kofi" href={KOFI} rel="noopener">[PLACEHOLDER: Support me on Ko-fi]</a>
+        : <span class="kofi is-off" aria-disabled="true">Ko-fi link to come</span>}
+    </div>
+    <div class="dots" aria-hidden="true"><span class="d purple"></span><span class="d yellow"></span><span class="d pink"></span><span class="d blue"></span></div>
+  </header>
+
+  <section class="container container--wide fund" aria-labelledby="fund-h">
+    <h2 id="fund-h">[PLACEHOLDER: What your support makes possible]</h2>
+    <ul class="cards">
+      {FUND.map((f) => (
+        <li class={`card tone-${f.tone}`}>
+          <p class="tag">{f.piece}</p>
+          {f.art && (
+            <div class="strip">{f.art.map((a) => <img src={href(a)} alt="" width="1200" height="900" loading="lazy" />)}</div>
+          )}
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container container--wide return" aria-labelledby="return-h">
+    <div class="return-box">
+      <h2 id="return-h">[PLACEHOLDER: Get your own fingerprint]</h2>
+      <p>[PLACEHOLDER: An online conversation with me about what home means to you. At the end, you choose a word, a colour and a shape. I paint your fingerprint as an original watercolour.]</p>
+      <ol class="steps">
+        <li>[PLACEHOLDER: Choose digital or posted.]</li>
+        <li>[PLACEHOLDER: Book a time in your own time zone.]</li>
+        <li>[PLACEHOLDER: We talk online (about 45 minutes).]</li>
+        <li>[PLACEHOLDER: I paint your fingerprint.]</li>
+      </ol>
+      <ul class="options">
+        <li><h3>[PLACEHOLDER: Digital]</h3><p class="price">£[PLACEHOLDER]</p><p>[PLACEHOLDER: A high-resolution scan of your original watercolour, sent by email.]</p></li>
+        <li><h3>[PLACEHOLDER: Posted]</h3><p class="price">£[PLACEHOLDER] + postage</p><p>[PLACEHOLDER: The original watercolour, posted to you, plus the digital scan.]</p></li>
+      </ul>
+      <p class="small">[PLACEHOLDER: These conversations are art commissions. They are not part of the research.]</p>
+      <span class="kofi kofi-light is-off" aria-disabled="true">Booking link to come</span>
+    </div>
+  </section>
+
+  <section class="container container--wide grid-12 bg" aria-labelledby="where-h">
+    <div class="side"><h2 id="where-h">[PLACEHOLDER: Where the money went]</h2></div>
+    <div class="main">
+      <p class="empty">[PLACEHOLDER: Nothing yet. I will list every spend here, with dates.]</p>
+    </div>
+  </section>
+
+  <section class="container container--wide grid-12 bg" aria-labelledby="free-h">
+    <div class="side"><h2 id="free-h">[PLACEHOLDER: Other ways to help]</h2></div>
+    <div class="main help">
+      <div class="help-col"><h3>[PLACEHOLDER: Subscribe]</h3><p><a href="https://substack.com/@bethanysarana" rel="noopener">[PLACEHOLDER: Read my essays on Substack.]</a></p></div>
+      <div class="help-col"><h3>[PLACEHOLDER: Shop]</h3><p>[PLACEHOLDER: Prints and cards from my wider work.] <span class="muted">(shop link to come)</span></p></div>
+      <div class="help-col"><h3>[PLACEHOLDER: Share]</h3><p><a href={href('stories/')}>[PLACEHOLDER: Share the stories with someone who would enjoy them.]</a></p><p>[PLACEHOLDER: Know a gallery or exhibition space? Tell me.] <span class="muted">(contact method to come)</span></p></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding-block: var(--space-9) var(--space-8); align-items: center; }
+  .hero-text { grid-column: 1 / span 8; }
+  .eyebrow { font-size: var(--text-caption); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 var(--space-4); }
+  h1 { font-family: var(--font-display); font-size: var(--text-h1); line-height: 1.02; margin: 0 0 var(--space-5); }
+  .lead { font-size: var(--text-lead); max-width: 40rem; margin: 0 0 var(--space-6); }
+  .kofi { display: inline-block; padding: 0.9rem 1.6rem; border-radius: 999px; background: var(--purple); color: var(--white); font-weight: 700; text-decoration: none; }
+  .kofi.is-off { background: transparent; color: var(--text-muted); border: 1.5px dashed var(--rule-strong); font-weight: 600; }
+  .dots { grid-column: 10 / span 3; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); max-width: 14rem; justify-self: end; }
+  .dots { width: 100%; }
+  .d { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; }
+  .d.purple { background: var(--purple); } .d.yellow { background: var(--yellow); } .d.pink { background: var(--pink); } .d.blue { background: var(--blue); }
+
+  .fund { padding-block: var(--space-8); }
+  .fund h2, .return h2, .bg h2 { font-family: var(--font-display); font-size: var(--text-h2); line-height: 1.1; margin: 0 0 var(--space-6); }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--grid-gap); }
+  .card { padding: var(--space-6); border-radius: 6px; display: flex; flex-direction: column; gap: var(--space-3); }
+  .card h3 { font-family: var(--font-display); font-size: var(--text-h3); line-height: 1.15; margin: 0; }
+  .card p { margin: 0; }
+  .tag { align-self: flex-start; font-size: var(--text-caption); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 4px; background: rgba(255,255,255,0.6); }
+  .tone-yellow { background: var(--yellow-tint); }
+  .tone-pink { background: var(--pink-tint); }
+  .tone-all { background: linear-gradient(135deg, var(--purple-tint), var(--yellow-tint) 40%, var(--pink-tint) 70%, #E6F0FA); }
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
+
+  .return { padding-block: var(--space-6) var(--space-8); }
+  .return-box { background: var(--purple); color: var(--white); padding: clamp(1.5rem, 4vw, 3.5rem); border-radius: 6px; max-width: 60rem; }
+  .return-box h2 { color: var(--yellow); }
+  .return-box p { font-size: var(--text-lead); margin: 0; max-width: 44rem; }
+
+  .bg { padding-block: var(--space-7); border-top: 1px solid var(--rule); }
+  .side { grid-column: 1 / span 4; }
+  .main { grid-column: 5 / span 8; }
+  .bg h2 { font-size: var(--text-h3); }
+  .empty { color: var(--text-muted); font-style: italic; margin: 0; }
+  .steps { margin: var(--space-5) 0; padding-left: 1.2rem; display: grid; gap: var(--space-2); }
+  .options { list-style: none; margin: 0 0 var(--space-5); padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); }
+  .options li { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; padding: var(--space-5); }
+  .options h3 { font-family: var(--font-display); font-size: var(--text-h3); margin: 0 0 var(--space-2); color: var(--yellow); }
+  .options p { font-size: var(--text-body); }
+  .options .price { font-weight: 700; margin-bottom: var(--space-2); }
+  .return-box .small { font-size: var(--text-small); opacity: 0.85; margin-bottom: var(--space-5); }
+  .kofi.kofi-light { color: var(--white); border-color: rgba(255,255,255,0.5); }
+  .help { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-6); }
+  .help h3 { font-family: var(--font-display); font-size: var(--text-h3); margin: 0 0 var(--space-3); }
+  .help p { margin: 0 0 var(--space-3); }
+  .muted { color: var(--text-muted); font-size: var(--text-small); }
+  .free { margin: 0; padding-left: 1.1rem; display: grid; gap: var(--space-3); }
+  .later { color: var(--text-muted); }
+
+  @media (max-width: 48rem) {
+    .hero-text, .dots, .side, .main { grid-column: 1 / -1; }
+    .dots { justify-self: start; max-width: 6rem; grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
