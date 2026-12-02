@@ -30,7 +30,7 @@ const slides = QUOTES.map((q) => {
           </figure>
           {q.p.artwork ? (
             <figure class="fingerprint img-frame">
-              <img src={href(q.p.artwork)} alt={`${q.name}'s visual fingerprint${q.p.finalWord ? `: “${q.p.finalWord}”` : ''}`} width="900" height="900" loading={i === 0 ? 'eager' : 'lazy'} />
+              <img src={href(q.p.artwork)} alt={`${q.name}'s visual fingerprint${q.p.finalWord ? `: “${q.p.finalWord}”` : ''}`} width="1200" height="900" loading={i === 0 ? 'eager' : 'lazy'} />
             </figure>
           ) : (
             <figure class="fingerprint pending" aria-label={`${q.name}'s artwork to come`}><span>Artwork to come</span></figure>

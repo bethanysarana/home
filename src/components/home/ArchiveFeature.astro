@@ -21,7 +21,7 @@ const tilt = ['-2deg', '1.5deg', '-1deg', '2deg', '-1.5deg', '1deg'];
       {people.map((p, i) => (
         <li style={`--tilt:${tilt[i]}`}>
           <a href={href('project-gallery/')}>
-            <img src={href(p!.artwork!)} alt={`${p!.displayName}: “${p!.finalWord}”`} width="900" height="900" loading="lazy" />
+            <img src={href(p!.artwork!)} alt={`${p!.displayName}: “${p!.finalWord}”`} width="1200" height="900" loading="lazy" />
             <span class="name">{p!.displayName}</span>
           </a>
         </li>
@@ -48,7 +48,7 @@ const tilt = ['-2deg', '1.5deg', '-1deg', '2deg', '-1.5deg', '1deg'];
   .prints li { transform: rotate(var(--tilt)); transition: transform var(--duration) var(--ease); }
   .prints li:hover { transform: rotate(0deg) translateY(-4px); }
   .prints a { display: block; background: var(--white); padding: 8px 8px 0; text-decoration: none; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.6); }
-  .prints img { aspect-ratio: 1 / 1; object-fit: cover; }
+  .prints img { aspect-ratio: 4 / 3; object-fit: cover; }
   .name { display: block; font-family: var(--font-hand); font-size: 1.3rem; color: var(--ink); padding: 4px 4px 6px; }
   .prints a:hover .name { color: var(--purple); }
   @media (max-width: 767px) {

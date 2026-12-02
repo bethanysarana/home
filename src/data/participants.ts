@@ -80,7 +80,7 @@ const rows: Row[] = [
   { id: 'keiron', displayName: 'Keiron', artwork: 'participants/keiron.webp', finalWord: 'freedom', finalWordCategory: 'feeling', findCreate: null, placeFeeling: null },
   { id: 'sammy', displayName: 'Sammy', artwork: 'participants/sammy.webp', finalWord: 'peace', finalWordCategory: 'feeling', findCreate: 'create', findCreateIsInterpretation: true, placeFeeling: 'feeling' },
   // Report 4 §3.3: "Bella offers the sample's most deliberately-worked version of 'both'".
-  { id: 'bella', displayName: 'Bella', artwork: null, finalWord: "Watching the sunset and feeling the presence of someone who's next to you (or not currently next to you)", finalWordCategory: 'relational', findCreate: 'both', placeFeeling: 'feeling', publicationStatus: 'pending', pendingNote: 'Artwork to come. Word, colour, shape and codes from Analysis_11.xlsx (2 Dec 2026).' },
+  { id: 'bella', displayName: 'Bella', artwork: 'participants/bella.webp', finalWord: "Watching the sunset and feeling the presence of someone who's next to you (or not currently next to you)", finalWordCategory: 'relational', findCreate: 'both', placeFeeling: 'feeling', pendingNote: 'Word, colour, shape and codes from Analysis_11.xlsx (2 Dec 2026).' },
 ];
 
 // Colour and shape, transcribed from the text printed on each fingerprint

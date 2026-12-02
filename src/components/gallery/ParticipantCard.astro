@@ -52,7 +52,7 @@ const pending = !p.artwork;
       <button class="flip-btn" type="button" aria-expanded="false" aria-controls={backId}>
         <span class="art">
           {p.artwork
-            ? <img src={href(p.artwork)} alt={`${p.displayName}'s visual fingerprint`} width="900" height="900" loading="lazy" />
+            ? <img src={href(p.artwork)} alt={`${p.displayName}'s visual fingerprint`} width="1200" height="900" loading="lazy" />
             : <span class="art-missing">Artwork to come</span>}
           <span class="name">{p.displayName}</span>
         </span>
@@ -147,7 +147,7 @@ const pending = !p.artwork;
     text-align: left;
     color: var(--ink);
   }
-  .art { position: relative; display: block; aspect-ratio: 1 / 1; background: var(--paper); overflow: hidden; }
+  .art { position: relative; display: block; aspect-ratio: 4 / 3; background: var(--paper); overflow: hidden; }
   .art img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
   .card:hover .art img { transform: scale(1.03); }
   .name {
