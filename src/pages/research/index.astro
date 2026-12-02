@@ -286,19 +286,30 @@ const EXAMPLES = [
       <section id="transparency" aria-labelledby="h-transparency">
         <h2 id="h-transparency"><span class="n">{num('transparency')}</span>{t('transparency')}</h2>
         <ul class="ttiles">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z M14 3v4h4 M9 11h6 M9 15h6" /></svg><h3>Audit trail</h3><p>{R.transparency.audit}</p></li>
+          <li class="audit-card" id="audit-trail" data-audit>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z M14 3v4h4 M9 11h6 M9 15h6" /></svg><h3>Audit trail</h3><p>{R.transparency.audit}</p>
+            <button type="button" class="audit-toggle" aria-expanded="false" aria-controls="audit-steps">See how my analysis changed <span aria-hidden="true">+</span></button>
+            <div class="audit-steps" id="audit-steps" hidden>
+              {AUDIT.map((st, i) => (
+                <div class="astep" data-astep={i + 1} hidden={i !== 0}>
+                  <p class="acount">Step {i + 1} of {AUDIT.length}</p>
+                  <h4>{st.phase}</h4>
+                  <p>{st.text}</p>
+                </div>
+              ))}
+              <div class="stepper">
+                <button type="button" class="nav" data-aprev aria-label="Previous step">←</button>
+                <ol class="pdots" aria-hidden="true">{AUDIT.map((_, i) => <li data-adot={i + 1}></li>)}</ol>
+                <button type="button" class="nav" data-anext aria-label="Next step">→</button>
+              </div>
+            </div>
+          </li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M7 17 L17 7" /></svg><h3>Negative cases</h3><p set:html={negative} /></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4H4z M5 9v10h14V9 M10 13h4" /></svg><h3>A public record</h3><p set:html={record} /></li>
         </ul>
-        <div class="audit" id="audit-trail">
-          <h3>Audit trail: how my analysis changed</h3>
-          <ol class="audit-route">
-            {AUDIT.map((a, i) => <li><span class="adot">{i + 1}</span><strong>{a.phase}</strong><span>{a.text}</span></li>)}
-          </ol>
-        </div>
         <div class="ai-detail" id="ai">
           <h3>How I used AI</h3>
-          <p>{R.analysis.ai}</p>
+          <p>I used an AI collaborator (Claude Sonnet 4.6, April 2026) in place of a second human coder to sense check my emerging coding structure and theme development.</p>
           <div class="ai-cols">
             <div>
               <h4 class="sub">What I asked it to do</h4>
@@ -320,15 +331,15 @@ const EXAMPLES = [
               </ul>
             </div>
           </div>
-          <p>I used Claude (free plan) in April 2026. Transcripts were pseudonymised before the AI saw them. I checked every quote against the transcript myself.</p>
-          <p>I also asked Claude for an external critical review of the whole project. Its main points and my responses are below.</p>
-        </div>
-        <div class="review" id="critical-review">
-          <h3>Critical review and my responses</h3>
-          <table>
-            <thead><tr><th scope="col">Critique</th><th scope="col">My response</th></tr></thead>
-            <tbody>{REVIEW.map((r) => <tr><td data-label="Critique">{r.critique}</td><td data-label="My response">{r.response}</td></tr>)}</tbody>
-          </table>
+          <p>Transcripts were pseudonymised before the AI saw them. I checked every quote against the transcript myself.</p>
+          <p>I ran an AI critical review of the whole project. Its critiques and my responses are below.</p>
+          <details class="review">
+            <summary>Show the critiques and my responses <span aria-hidden="true">+</span></summary>
+            <table>
+              <thead><tr><th scope="col">AI critique</th><th scope="col">My response</th></tr></thead>
+              <tbody>{REVIEW.map((r) => <tr><td data-label="AI critique">{r.critique}</td><td data-label="My response">{r.response}</td></tr>)}</tbody>
+            </table>
+          </details>
         </div>
       </section>
 
@@ -378,6 +389,40 @@ const EXAMPLES = [
     markers.forEach((m) => m.addEventListener('click', () => show(Number(m.dataset.step))));
     prev.addEventListener('click', () => show(cur - 1));
     next.addEventListener('click', () => show(cur + 1));
+    show(1);
+  });
+
+  // Audit trail: opens inside its card; one step at a time (buttons, dots, swipe)
+  document.querySelectorAll<HTMLElement>('[data-audit]').forEach((card) => {
+    const toggle = card.querySelector<HTMLButtonElement>('.audit-toggle')!;
+    const box = card.querySelector<HTMLElement>('.audit-steps')!;
+    const steps = [...card.querySelectorAll<HTMLElement>('[data-astep]')];
+    const dots = [...card.querySelectorAll<HTMLElement>('[data-adot]')];
+    const prev = card.querySelector<HTMLButtonElement>('[data-aprev]')!;
+    const next = card.querySelector<HTMLButtonElement>('[data-anext]')!;
+    let cur = 1;
+    const show = (n: number) => {
+      cur = Math.max(1, Math.min(steps.length, n));
+      steps.forEach((s) => (s.hidden = Number(s.dataset.astep) !== cur));
+      dots.forEach((d) => d.classList.toggle('on', Number(d.dataset.adot) === cur));
+      prev.disabled = cur === 1; next.disabled = cur === steps.length;
+    };
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      box.hidden = !open;
+      card.classList.toggle('open', open);
+    });
+    prev.addEventListener('click', () => show(cur - 1));
+    next.addEventListener('click', () => show(cur + 1));
+    let x0: number | null = null;
+    box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
     show(1);
   });
 
@@ -567,7 +612,7 @@ const EXAMPLES = [
 
   /* 09 transparency */
   .ttiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
-  .ttiles li { padding: var(--space-5); background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius-medium); }
+  .ttiles > li { padding: var(--space-5); background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius-medium); }
   .ttiles svg { width: 2rem; height: 2rem; fill: none; stroke: var(--purple); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .ttiles h3 { margin: var(--space-3) 0 var(--space-2); font-size: var(--text-lead); }
   .ttiles p { margin: 0; font-size: var(--text-small); }
@@ -576,20 +621,29 @@ const EXAMPLES = [
   .ai-detail h3 { margin: 0 0 var(--space-3); font-size: var(--text-h3); }
   .ai-detail p { margin: 0 0 var(--space-4); }
   .ai-detail p:last-child { margin: var(--space-4) 0 0; }
+  .ai-cols + p { margin-top: var(--space-4); }
   .ai-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
   .ai-cols .sub { margin-top: 0; }
   .ai-cols ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-1); font-size: var(--text-small); }
   .note-box a { font-weight: 600; }
 
-  .audit, .review { margin-top: var(--space-6); scroll-margin-top: 6rem; }
-  .audit h3, .review h3 { margin: 0 0 var(--space-4); font-size: var(--text-h3); }
-  .audit-route { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px dotted var(--purple); display: grid; gap: var(--space-4); }
-  .audit-route li { position: relative; padding-left: var(--space-5); display: grid; gap: 0.15rem; font-size: var(--text-small); }
-  .audit-route strong { font-size: var(--text-body); }
-  .adot { position: absolute; left: calc(-1rem - 0.85rem); top: 0; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; background: var(--purple); color: var(--white); font-size: 0.75rem; font-weight: 600; }
-  .review table { width: 100%; border-collapse: collapse; font-size: var(--text-small); background: var(--white); }
+  .audit-card { scroll-margin-top: 6rem; display: flex; flex-direction: column; }
+  .audit-toggle { all: unset; cursor: pointer; margin-top: var(--space-4); font-size: var(--text-small); font-weight: 600; color: var(--purple); border-bottom: 1px solid currentColor; align-self: flex-start; }
+  .audit-toggle:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+  .audit-toggle span { display: inline-block; transition: transform 0.2s; }
+  .audit-toggle[aria-expanded='true'] span { transform: rotate(45deg); }
+  .audit-card.open { grid-column: 1 / -1; background: var(--purple-tint); border-color: var(--purple-light); }
+  .audit-steps { margin-top: var(--space-5); padding: var(--space-5); background: var(--white); border-left: 4px solid var(--purple); border-radius: var(--radius-small); touch-action: pan-y; }
+  .astep h4 { margin: var(--space-1) 0 var(--space-2); font-family: var(--font-display); font-weight: 400; font-size: var(--text-h3); }
+  .astep p { margin: 0; }
+  .acount { font-size: var(--text-caption); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple); }
+  .review { margin-top: var(--space-4); }
+  .review summary { cursor: pointer; font-weight: 600; color: var(--purple); list-style: none; }
+  .review summary::-webkit-details-marker { display: none; }
+  .review[open] summary span { display: inline-block; transform: rotate(45deg); }
+  .review table { width: 100%; margin-top: var(--space-4); border-collapse: collapse; font-size: var(--text-small); background: var(--white); }
   .review th, .review td { padding: var(--space-3); text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
-  .review thead th { background: var(--purple-tint); font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase; }
+  .review thead th { background: var(--purple-light); font-size: var(--text-caption); letter-spacing: 0.08em; text-transform: uppercase; }
   .review td:first-child { width: 45%; color: var(--text-muted); }
 
   /* 10 ethics */
